@@ -1,6 +1,6 @@
 // CRT SHADER — 画面の組み立て（読み込み・拡大・移動・書き出し）
 import { SIGNAL_CHOICES, DEFAULT_SIGNAL, MAX_CHOICES, DIV_CHOICES, SLIDERS, DEFAULT_MAX, DEFAULT_DIV, DEFAULT_MASK, MASKS, NO_GAP_Y, EXPORT_LIMIT, MP4_BPP, MP4_MAX_BITRATE, CROP_RATIOS } from './config.js';
-import { fitSize, divSize, zoomAt, fitView, exportSize, boxResize, makeTestPattern, statusText, WHEEL_STEP, gifExportCheck, gifDelay, GIF_MAX_FRAMES, apngExportCheck, mp4Size, mp4Codec, cropRgba, cropOutSize, fitCropRect, makeCropRect, resizeCropRect } from './logic.js';
+import { fitSize, divSize, zoomAt, fitView, exportSize, boxResize, makeTestPattern, statusText, WHEEL_STEP, gifExportCheck, gifDelay, GIF_MAX_FRAMES, apngExportCheck, mp4Size, mp4Codec, cropRgba, cropOutSize, maskGeometry, edgeBounds, edgeOutSize, fitCropRect, makeCropRect, resizeCropRect } from './logic.js';
 import { buildMp4 } from './mp4.js';
 import { Renderer } from './shader.js';
 
@@ -36,6 +36,7 @@ for (const name of SIGNAL_CHOICES) {
   $('signalSel').appendChild(o);
 }
 const params = { signal: DEFAULT_SIGNAL };
+const EDGE_KEYS = ['pitch', 'gapX', 'gapY'];   // 画像の縁の素子の範囲（書き出しの大きさ）を変える値
 for (const [key, s] of Object.entries(SLIDERS)) {
   params[key] = s.def;
   const box = document.createElement('div');
@@ -50,6 +51,7 @@ for (const [key, s] of Object.entries(SLIDERS)) {
   const range = box.querySelector('input[type=range]');
   range.addEventListener('input', (e) => {
     params[key] = parseFloat(e.target.value);
+    if (EDGE_KEYS.includes(key)) updateStatus();      // 書き出しの大きさ（OUT）が変わる
     requestDraw();
   });
   // ▲▼：1 刻みずつ動かす。押し続けると繰り返す
@@ -317,7 +319,7 @@ function updateSignal() {
 }
 $('signalSel').addEventListener('change', (e) => { params.signal = e.target.value; updateSignal(); requestDraw(); });
 updateSignal();
-$('maskSel').addEventListener('change', (e) => { state.mask = e.target.value; updateGapY(); requestDraw(); });
+$('maskSel').addEventListener('change', (e) => { state.mask = e.target.value; updateGapY(); updateStatus(); requestDraw(); });
 updateGapY();
 
 // ---- 切り抜きの枠 ----
@@ -444,7 +446,7 @@ canvas.addEventListener('pointerup', endDrag);
 canvas.addEventListener('pointercancel', endDrag);
 
 // ---- 書き出し ----
-// FORMAT で選んだ形式で、EXPORT の1つのボタンから書き出す。大きさはどれも exportSize（MP4 だけ偶数に切り下げ）
+// FORMAT で選んだ形式で、EXPORT の1つのボタンから書き出す。大きさはどれも outDims（画像にかかる素子が入る範囲 edgeOutSize。MP4 だけ偶数に切り下げ）
 const FORMATS = ['PNG', 'GIF', 'APNG', 'MP4'];
 for (const f of FORMATS) {
   const o = document.createElement('option');
@@ -471,15 +473,21 @@ function download(blob, filename) {
 }
 
 // 今の形式で書き出す大きさ（状態の文字の OUT）
-// 書き出す大きさ：切り抜きがあれば枠の中だけ（cropOutSize）、無ければ画像全体（exportSize。MP4 だけ偶数に切り下げ）
+// 書き出す大きさ：切り抜きがあれば枠の中だけ（cropOutSize）、無ければ画像にかかる素子が全部入る範囲（edgeOutSize。MP4 だけ偶数に切り下げ）
+// 画像全体の書き出しの範囲：画像にかかる素子が全部入る長方形（元画素）。今の MASK・PITCH・GAP から
+function fullBounds() {
+  const mask = MASKS[state.mask];
+  return edgeBounds(maskGeometry(mask, params), state.img.w, state.img.h);
+}
 function outDims() {
   if (state.crop) {
     const o = cropOutSize(state.crop, state.view.zoom, cropRatio(), format === 'MP4');
     return { w: o.w, h: o.h, crop: state.crop };
   }
-  const s = exportSize(state.img.w, state.img.h, state.view.zoom, Infinity);
+  const bounds = fullBounds();
+  const s = edgeOutSize(bounds, state.view.zoom);
   const o = format === 'MP4' ? mp4Size(s.w, s.h) : s;
-  return { w: o.w, h: o.h, crop: undefined };
+  return { w: o.w, h: o.h, crop: undefined, bounds };
 }
 function outSizeText() {
   if (!state.img) return '';
@@ -506,7 +514,7 @@ async function exportPng() {
   if (Math.max(size.w, size.h) > limit) { setMsg('Too large to export. Zoom out.'); return; }
   setExporting(true);
   try {
-    const blob = await renderer.exportPng(size.w, size.h, params, state.mask, size.crop);
+    const blob = await renderer.exportPng(size.w, size.h, params, state.mask, size.crop, size.bounds);
     download(blob, `${state.orig.name}_crt.png`);
     state.msg = '';
     updateStatus();
@@ -548,7 +556,7 @@ async function exportViaWorker({ label, worker: url, ext, suffix = '_crt', mime,
       // Worker が2コマ以上遅れているあいだは待つ（メモリを増やさない）
       while (k - done >= 2 && !failed) await new Promise((r) => { wake = r; });
       await new Promise((r) => setTimeout(r));      // 画面の再生・操作に手を空ける
-      const rgba = renderer.exportRgba({ rgba: frames[k], w: src.w, h: src.h }, size.w, size.h, p, mask, size.crop);
+      const rgba = renderer.exportRgba({ rgba: frames[k], w: src.w, h: src.h }, size.w, size.h, p, mask, size.crop, size.bounds);
       worker.postMessage({ type: 'frame', rgba: rgba.buffer, delay: delays[k] }, [rgba.buffer]);
     }
     if (!failed) worker.postMessage({ type: 'finish' });
@@ -612,7 +620,7 @@ async function exportMp4() {
         await new Promise((r) => { enc.addEventListener('dequeue', r, { once: true }); setTimeout(r, 50); });
       }
       await new Promise((r) => setTimeout(r));      // 画面の再生・操作に手を空ける
-      const rgba = cropRgba(renderer.exportRgba({ rgba: frames[k], w: src.w, h: src.h }, w, h, p, mask, dims.crop), w, h, w, h);
+      const rgba = cropRgba(renderer.exportRgba({ rgba: frames[k], w: src.w, h: src.h }, w, h, p, mask, dims.crop, dims.bounds), w, h, w, h);
       const frame = new VideoFrame(rgba, { format: 'RGBA', codedWidth: w, codedHeight: h, timestamp: ts * 1000, duration: delays[k] * 1000 });
       const key = k === 0 || ts - lastKey >= 2000;
       if (key) lastKey = ts;

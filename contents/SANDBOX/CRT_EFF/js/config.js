@@ -52,6 +52,8 @@ export const PHOSPHORS = [
 ];
 
 export const GAMMA = 2.2;
+// 第10段：素子が画像にかかるかの判定は、穴の形の値 f が 1 − この値 より小さいこと。ちょうど接する素子を、丸め誤差で出したり消したりしないための余裕
+export const EDGE_TOUCH_EPS = 1e-4;
 // 素子の縁・穴の縁のぼかし幅 e（超楕円の値 1 のまわり ±e）
 export const EDGE_SOFT = 0.08;
 // 細かすぎるときの混ぜ方。素子1つの幅（出力画素）が avgBelow 以下なら素子の平均の明るさだけ、

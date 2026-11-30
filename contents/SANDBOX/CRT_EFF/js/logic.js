@@ -1,4 +1,4 @@
-import { N_LOW, SIGNAL, BLOOM } from './config.js';
+import { N_LOW, SIGNAL, BLOOM, EDGE_TOUCH_EPS } from './config.js';
 // 画面に依らない計算。node --test で試せるように、DOM にも GL にも触らない。
 
 export const ZOOM_MIN = 0.25;
@@ -433,4 +433,56 @@ export function bloomKernel(size) {
     return { sigma, R, w };
   });
   return { gauss, weights: BLOOM.weights, margin: gauss[1].R };
+}
+
+// ---- 第10段：画像の縁の素子 ----
+// 素子の中心 (cx, cy) の素子が画像 [0, W] x [0, H] にかかるか。画像の中で中心に一番近い点 p = clamp(c) が穴の中（f < 1）なら「かかる」。
+// GRILLE は横（縦の帯）だけで判定する。シェーダー（CRT_FRAG の touches）と同じ規則
+export function touchesImage(g, cx, cy, W, H) {
+  const dx = Math.min(Math.max(cx, 0), W) - cx;
+  let f;
+  if (g.grille) f = Math.abs(dx) / g.holeHx;
+  else {
+    const dy = Math.min(Math.max(cy, 0), H) - cy;
+    f = Math.pow(Math.pow(Math.abs(dx) / g.holeHx, g.n) + Math.pow(Math.abs(dy) / g.holeHy, g.n), 1 / g.n);
+  }
+  return f < 1 - EDGE_TOUCH_EPS;
+}
+
+// 格子の (i, j) 番の素子の中心（シェーダーの maskCell と同じ並べ方）。GRILLE の cy は使わない
+function cellCenter(g, i, j) {
+  const mod = (a, b) => ((a % b) + b) % b;
+  if (g.id === 3) return { cx: (i + 0.5 * mod(j, 2)) * g.cw, cy: j * g.ch };      // DELTA：奇数行は半分ずらす
+  const off = g.id === 1 ? 0.5 * g.ch * mod(Math.floor(i / 3), 2) : 0;             // SLOT：3列1組ごとに縦へ半分ずらす
+  return { cx: (i + 0.5) * g.cw, cy: (j + 0.5) * g.ch + off };
+}
+
+// 画像にかかる素子が全部入る長方形（元画素）{ x0, y0, x1, y1 }。画像の長方形（0, 0, W, H）を含む。
+// g は maskGeometry の結果。縁に近い素子だけを数える（中ほどの素子は画像の内側に収まるので長方形を広げない）
+export function edgeBounds(g, W, H) {
+  const b = { x0: 0, y0: 0, x1: W, y1: H };
+  const mx = g.holeHx, my = g.grille ? 0 : g.holeHy;
+  const add = (cx, cy) => {
+    if (!touchesImage(g, cx, cy, W, H)) return;
+    b.x0 = Math.min(b.x0, cx - mx); b.x1 = Math.max(b.x1, cx + mx);
+    if (!g.grille) { b.y0 = Math.min(b.y0, cy - my); b.y1 = Math.max(b.y1, cy + my); }
+  };
+  const iLo = Math.floor(-mx / g.cw) - 2, iHi = Math.ceil((W + mx) / g.cw) + 2;
+  const jLo = Math.floor(-my / g.ch) - 3, jHi = Math.ceil((H + my) / g.ch) + 3;
+  const band = Math.ceil(mx / g.cw) + 3;                       // 左右の縁の近くの列の数
+  if (g.grille) {
+    for (let i = iLo; i < iLo + band; i++) add(cellCenter(g, i, 0).cx, 0);
+    for (let i = iHi - band; i <= iHi; i++) add(cellCenter(g, i, 0).cx, 0);
+    return b;
+  }
+  const rows = Math.ceil(my / g.ch) + 4;                       // 上下の縁の近くの行の数
+  const each = (i0, i1, j0, j1) => { for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const c = cellCenter(g, i, j); add(c.cx, c.cy); } };
+  each(iLo, iHi, jLo, jLo + rows); each(iLo, iHi, jHi - rows, jHi);        // 上と下の帯：全部の列
+  each(iLo, iLo + band, jLo, jHi); each(iHi - band, iHi, jLo, jHi);        // 左と右の帯：全部の行
+  return b;
+}
+
+// 書き出しの大きさ：edgeBounds の長方形を拡大率 zoom で
+export function edgeOutSize(b, zoom) {
+  return { w: Math.max(1, Math.round((b.x1 - b.x0) * zoom)), h: Math.max(1, Math.round((b.y1 - b.y0) * zoom)) };
 }

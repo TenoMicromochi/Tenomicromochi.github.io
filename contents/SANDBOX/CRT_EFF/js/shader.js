@@ -2,10 +2,10 @@
 //   0. 信号：SIGNAL が COMPOSITE のとき、元画像を YIQ にして Y と I・Q を別の帯域で横にぼかしたものを、層 1 以降の元画像にする（式は logic.js の compositeRow）
 //   1. 格子：素子の中心・色・素子の強さ I（元画像をリニアにして、素子の中心の位置で読む）
 //   2. 素子の光り方：I が KNEE 以上なら穴いっぱいで明るさだけが変わり、弱いと円く縮みながら中心から淡くなる
-//   3. 網：穴の外は 0
+//   3. 網：穴の外は 0。画像にかかる素子は、画像の縁をまたいでも形を全部描く（touches）
 //   4. にじみ：元画像の上で作った BLOOM（明るい色ほど強い。元画素の単位）と、全体を HALO でぼかしたものを足す（画像の外にも漏れる）。肩のある曲線で 1 に収め、ガンマで戻す
 // 素子が細かすぎるときは（fwidth）、2 と 3 を素子の升目で平均した明るさへ混ぜる
-import { MASKS, PHOSPHORS, GAMMA, EDGE_SOFT, DOT_MIX, B_TABLE, BLOOM, HALO, CROP_MARGIN_SIGMAS } from './config.js';
+import { MASKS, PHOSPHORS, GAMMA, EDGE_SOFT, EDGE_TOUCH_EPS, DOT_MIX, B_TABLE, BLOOM, HALO, CROP_MARGIN_SIGMAS } from './config.js';
 import { maskGeometry, buildTable, compositeSigma, compositeRadius, bloomKernel } from './logic.js';
 
 const VERT = `#version 300 es
@@ -45,6 +45,7 @@ uniform vec3 uPhos[3];
 
 const float GAMMA = ${GAMMA.toFixed(1)};
 const float E = ${EDGE_SOFT.toFixed(3)};
+const float TOUCH = ${(1 - EDGE_TOUCH_EPS).toFixed(4)};
 const int NA = ${B_TABLE.na};
 const int NS = ${B_TABLE.ns};
 const float AFMIN = ${B_TABLE.afMin};
@@ -136,6 +137,16 @@ float holeMask(vec2 d) {
   return 1.0 - smoothstep(1.0 - E, 1.0 + E, f);
 }
 
+// 第10段：中心 c の素子が画像（0〜uSrcSize）にかかるか。画像の中で c に一番近い点が穴の中（f < 1）ならかかる。
+// GRILLE は横だけ。logic.js の touchesImage と同じ規則
+bool touches(vec2 c) {
+  vec2 d = clamp(c, vec2(0.0), uSrcSize) - c;
+  float f;
+  if (uMask == 0) f = abs(d.x) / uHole.z;
+  else f = pow(pow(abs(d.x) / uHole.z, uN) + pow(abs(d.y) / uHole.w, uN), 1.0 / uN);
+  return f < TOUCH;
+}
+
 // B の表 Q(af, sf)（√af と sf の2方向に線形補間）
 float tabAt(int i, int j) {
   int k = j * NA + i;
@@ -199,12 +210,12 @@ void main() {
         float I = pick(rowLin(k, cx), col);
         L += lightOf(I, vec2(q.x - cx, q.y - (float(k) + 0.5)));
       }
-      dotCol = L * uPhos[col];
+      dotCol = touches(vec2(cx, 0.0)) ? L * uPhos[col] : vec3(0.0);
     } else {
       vec2 center; int col;
       maskCell(q, center, col);
       float I = pick(rowGauss(center), col);
-      dotCol = lightOf(I, q - center) * uPhos[col];
+      dotCol = touches(center) ? lightOf(I, q - center) * uPhos[col] : vec3(0.0);   // 画像にかかる素子は、画像の外にはみ出した部分も描く
     }
   }
   if (t > 0.0) {
@@ -212,7 +223,7 @@ void main() {
     vec3 Iv = rowAvg(q, fw.y);
     avgCol = (uPhos[0] * Iv.r + uPhos[1] * Iv.g + uPhos[2] * Iv.b) * (uAvgFrac / 3.0);
   }
-  vec3 c = mix(dotCol, avgCol, t) * inside * uExposure;   // 画像の外は黒
+  vec3 c = mix(dotCol, avgCol * inside, t) * uExposure;   // 細かく描くほうは画像にかかる素子だけ、平均で描くほうは画像の外は黒
 
   if (uLinearOut > 0.5) { outColor = vec4(c, 1.0); return; }
 
@@ -662,7 +673,7 @@ export class Renderer {
   // crop = { x, y, w, h }（処理する画像の画素座標）を渡すと、その枠の中だけを outW x outH で描く。
   //   同じ拡大率（outW / crop.w）で全体を描いたときの、その部分と同じ絵になるよう、枠の周りに余白
   //   （元画素 CROP_MARGIN_SIGMAS × HALO.sigmas と BLOOM の σ2 の大きい方。画像の外は削る）を足した範囲を描いてハレーションを作り、枠の部分だけを取り出す
-  _renderTiles(outW, outH, params, mask, onTile, src, crop) {
+  _renderTiles(outW, outH, params, mask, onTile, src, crop, bounds) {
     const gl = this.gl;
     let ex = {};
     let key = 'halo';
@@ -686,7 +697,10 @@ export class Renderer {
     }
     const srcH = src ? src.h : this.srcH;
     if (!src && params.signal === 'COMPOSITE') ex = { srcTex: this._screenSrc(params) };   // 画面と同じ層 0
-    let view = { zoom: outW / srcW, ox: 0, oy: 0 };
+    // 切り抜きが無いときは bounds（画像にかかる素子が全部入る長方形、元画素）を outW x outH に描く。無ければ画像全体
+    const bx0 = bounds ? bounds.x0 : 0, bx1 = bounds ? bounds.x1 : srcW, by0 = bounds ? bounds.y0 : 0;
+    const bzoom = outW / (bx1 - bx0);
+    let view = { zoom: bzoom, ox: -bx0 * bzoom, oy: -by0 * bzoom };
     let left = 0, top = 0, pw = outW, ph = outH;
     if (crop) {
       const zoom = outW / crop.w;
@@ -736,20 +750,20 @@ export class Renderer {
   }
 
   // 今表示している絵の PNG の Blob
-  async exportPng(outW, outH, params, mask, crop) {
+  async exportPng(outW, outH, params, mask, crop, bounds) {
     const out = document.createElement('canvas');
     out.width = outW; out.height = outH;
     const ctx = out.getContext('2d');
     this._renderTiles(outW, outH, params, mask, (y0, th, rgba) => {
       ctx.putImageData(new ImageData(rgba, outW, th), 0, y0);
-    }, undefined, crop);
+    }, undefined, crop, bounds);
     return new Promise((res, rej) => out.toBlob((b) => (b ? res(b) : rej(new Error('PNG encode failed'))), 'image/png'));
   }
 
   // 渡した1コマ（RGBA、srcW x srcH）を outW x outH で描いた RGBA（上の行から）
-  exportRgba(src, outW, outH, params, mask, crop) {
+  exportRgba(src, outW, outH, params, mask, crop, bounds) {
     const out = new Uint8ClampedArray(outW * outH * 4);
-    this._renderTiles(outW, outH, params, mask, (y0, th, rgba) => { out.set(rgba, y0 * outW * 4); }, src, crop);
+    this._renderTiles(outW, outH, params, mask, (y0, th, rgba) => { out.set(rgba, y0 * outW * 4); }, src, crop, bounds);
     return out;
   }
 }
