@@ -72,8 +72,10 @@ export function licenseLines(uiLicense, credits) {
 }
 export const LOAD_FAIL = 'License files could not be loaded.';
 // 全ページ [{name, lines}]。howTo / uiLicense / credits は文字列（読めなかったら null）。measure は文字の幅を測る関数
-export function buildPages({ howTo, uiLicense, credits }, measure, maxW = INFO.right - INFO.x) {
+// 1ページ目は使い方、2ページ目はスタッフ（info/staff.txt。読めなければページごと出さない。2026-12-17 Kaname）、そのあとライセンス
+export function buildPages({ howTo, staff, uiLicense, credits }, measure, maxW = INFO.right - INFO.x) {
   const pages = [{ name: 'How to use', lines: paginate(wrapLines(trimEnd(toLines(howTo ?? 'Text could not be loaded.')), maxW, measure))[0] }];
+  if (staff != null) pages.push({ name: 'Staff', lines: paginate(wrapLines(trimEnd(toLines(staff)), maxW, measure))[0] });
   const lic = uiLicense == null || credits == null ? [LOAD_FAIL] : wrapLines(licenseLines(uiLicense, credits), maxW, measure);
   for (const lines of paginate(lic)) pages.push({ name: 'Licenses', lines });
   return pages;

@@ -1,0 +1,32 @@
+― Staff ―
+
+[Direction]
+Design & Direction   Teno_Micromochi
+
+[Graphics]
+Pixel Art            Teno_Micromochi
+Telephone Cards      Teno_Micromochi
+Palette              RAMPALT-208 by Teno_Micromochi
+Font                 PixelMplus by itouhiro
+
+[System]
+Lead Programmer      Teno_Micromochi
+Architecture         Claude Opus
+Programming          Claude Sonnet
+Quality Assurance    Claude Haiku
+
+[Sound]
+Sound Collection     Teno_Micromochi
+                     Gemini Neon
+Sound Selection      Teno_Micromochi
+Sound Sources        Freesound contributors, 効果音ラボ,
+                     Springin' Sound Stock, On-Jin ～音人～
+
+[Special Thanks]     My boyfriend
+
+Made by Micromochi Teno and a Lovely Little Workshop Crew
+Version 1.0.0  /  2026.12.17
+Published on SODENMIR - 送電世界
+
+Thank you for your call.
+Should you receive a call back, please do not answer it.

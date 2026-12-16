@@ -15,8 +15,8 @@ const measure = (s) => {
 // 起動時：使い方とライセンスの文を読み、ページに分ける
 export async function loadInfo() {
   const get = (u) => fetch(u).then((r) => (r.ok ? r.text() : null)).catch(() => null);
-  const [howTo, uiLicense, credits] = await Promise.all([get('info/how_to_use.txt'), get('sound/ui/License.txt'), get('sound/voice/CREDITS.txt')]);
-  state.info.pages = buildPages({ howTo, uiLicense, credits }, measure);
+  const [howTo, staff, uiLicense, credits] = await Promise.all([get('info/how_to_use.txt'), get('info/staff.txt'), get('sound/ui/License.txt'), get('sound/voice/CREDITS.txt')]);
+  state.info.pages = buildPages({ howTo, staff, uiLicense, credits }, measure);
   // ◀ がフォントに無ければ（存在しない字と同じ絵になるので）、三角をコードで描く
   ARROWS.glyph = pickTextCanvas('\u25C0').toDataURL() !== pickTextCanvas('\uE000').toDataURL();
 }
