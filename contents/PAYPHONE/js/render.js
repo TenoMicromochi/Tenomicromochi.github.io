@@ -12,7 +12,7 @@ import { W, H, canvas, vctx, ctx, stage, layout, scene, imgs, state, view, card,
 import { drawPicker, pickTextCanvas } from './picker.js';
 import { applyInfoDark, drawInfoText } from './info_ui.js';
 import { cacheGet, applyBands } from './light_breath.js';
-import { applyFx, buildLight, lightKey, callColor, fxActive, fxCoversScene, endCallVisible, endRect, END_TEXT } from './call_screen.js';
+import { applyFx, buildLight, lightKey, callColor, fxActive, fxCoversScene, endCallVisible, endRect, END_TEXT, labelK, threshold } from './call_screen.js';
 
 // コードの色：本体側 #223333 → 受話器側 #334444 を Bayer 2x2 で混ぜる（2026-12-15 Kaname。もとは単色 #001111）
 const CORD_BODY_RGB = [0x22, 0x33, 0x33];
@@ -115,7 +115,31 @@ export function endCallRect() {
   const t = pickTextCanvas(END_TEXT);
   return endRect(layout.callFx, W, H, t.width, t.height);
 }
+// 掛けた先の番号（デモ）：画面中央と最下部のあいだの真ん中に、光と同じ網で浮かび上がらせる
+const CALL_LABEL_Y = Math.round((H / 2 + H) / 2) - 6;
+const labelPix = new Map(); // 文字ごとの、白い画素の並び
+function drawCallLabel() {
+  const k = labelK(state.callFx, layout.callFx);
+  if (k <= 0 || !state.callLabel) return;
+  let px = labelPix.get(state.callLabel);
+  if (!px) {
+    const t = pickTextCanvas(state.callLabel);
+    const d = t.getContext('2d').getImageData(0, 0, t.width, t.height).data;
+    const pts = [];
+    for (let y = 0; y < t.height; y++) for (let x = 0; x < t.width; x++) if (d[(y * t.width + x) * 4 + 3]) pts.push(x, y);
+    px = { w: t.width, pts };
+    if (labelPix.size > 16) labelPix.clear();
+    labelPix.set(state.callLabel, px);
+  }
+  const ox = Math.floor((W - px.w) / 2), oy = CALL_LABEL_Y;
+  vctx.fillStyle = '#ffffff';
+  for (let i = 0; i < px.pts.length; i += 2) {
+    const x = ox + px.pts[i], y = oy + px.pts[i + 1];
+    if (threshold(x, y) < k / 16) vctx.fillRect(x, y, 1, 1);
+  }
+}
 function drawEndCall() {
+  drawCallLabel();
   if (!endCallVisible(state.callFx, layout.callFx)) return;
   const r = endCallRect();
   vctx.drawImage(pickTextCanvas(END_TEXT), r.x, r.y);

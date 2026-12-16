@@ -127,3 +127,15 @@ export const END_PAD = 4;
 export const endRect = (cfg, W, H, w, h) => ({ x: W - cfg.endMargin - w, y: H - cfg.endMargin - h, w, h });
 // 押せる範囲は文字の矩形の周り 4px まで
 export const endHit = (px, py, r) => px >= r.x - END_PAD && px < r.x + r.w + END_PAD && py >= r.y - END_PAD && py < r.y + r.h + END_PAD;
+
+// ---------- 掛けた先の番号（デモ） ----------
+// 「ノブ4つ - 番号 - スライダー4つ」。例：'(3,0,9,1) - 0123 - [0,5,10,2]'
+export const callLabel = (knobLevels, number, sliderLevels) => `(${knobLevels.join(',')}) - ${number} - [${sliderLevels.join(',')}]`;
+// 文字が見えている割合（0〜16 段）。光と同じ網で、lightIn で浮かび、lightOut で沈む。黒の間は 0
+export function labelK(fx, cfg) {
+  const ph = fx.phase;
+  if (ph === 'lightIn') return stepK(fxProgress(fx, cfg));
+  if (ph === 'lit') return 16;
+  if (ph === 'lightOut') return 16 - stepK(fxProgress(fx, cfg));
+  return 0;
+}

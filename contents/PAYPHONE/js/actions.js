@@ -4,7 +4,7 @@ import { clampSlider } from './slider.js';
 import { callStep } from './side_panel.js';
 import { callSeed, seedKey } from './seed.js';
 import { appendDigit, NUMBER_KEEP } from './display.js';
-import { fxStart, fxActive, fxPressEnd } from './call_screen.js';
+import { fxStart, fxActive, fxPressEnd, callLabel } from './call_screen.js';
 import { planCall } from './call_audio.js';
 import { openInfoPage } from './info_ui.js';
 import { layout, scene, player, callSound, state, view, card, receiver, flags, say, syncControls, lamps, clock } from './context.js';
@@ -54,7 +54,7 @@ function callInput(input) {
   if (state.call === 'idle' && r.phase === 'ringing') state.callMs = 0; // 押した瞬間から点で始める
   const wasConnected = state.call === 'connected';
   state.call = r.phase;
-  if (state.call === 'connected' && !wasConnected) fxStart(state.callFx); // 通話画面へ（暗転から）
+  if (state.call === 'connected' && !wasConnected) { state.callLabel = callLabel(scene.knobs.map((k) => k.knob.target), state.number, state.sliderLevels); fxStart(state.callFx); } // 通話画面へ（暗転から）
   for (const a of r.acts) { if (a === 'ringStart') player.startLoop('ring'); else player.stopLoop('ring'); }
   if (input !== 'numberChanged' || r.acts.length) say(state.call === 'ringing' ? `Calling ${state.number}... Seed: ${takeCallSeed()}` : state.call === 'connected' ? 'Call: connected' : 'Call: idle');
   flags.dirty = true;

@@ -54,7 +54,7 @@ export const setPlayer = (p) => { player = p; };
 export const setCallSound = (c) => { callSound = c; };
 
 export const imgs = { dial: {}, nixie: [], slide: [] };
-export const state = { sliderLevels: [0, 0, 0, 0], lamp: false, dialPushed: -1, number: '', nixie: null, paletteSet: null, palette: null, compare: false, postMs: 0, buttonPushed: -1, call: 'idle', seed: null, flicker: 0, flickerAt: 0, maskParts: null, maskCache: new Map(), pick: { open: false, index: 0 }, cardKind: null, callSeed: null, callPlan: null, callFx: newFx(), lightCache: new Map(), glitchImg: null, breath: newBreath(), lightLevel: 0, peakNow: null, info: newInfo(), callMs: 0, autoHangMs: null };
+export const state = { sliderLevels: [0, 0, 0, 0], lamp: false, dialPushed: -1, number: '', nixie: null, paletteSet: null, palette: null, compare: false, postMs: 0, buttonPushed: -1, call: 'idle', seed: null, flicker: 0, flickerAt: 0, maskParts: null, maskCache: new Map(), pick: { open: false, index: 0 }, cardKind: null, callSeed: null, callPlan: null, callFx: newFx(), lightCache: new Map(), glitchImg: null, breath: newBreath(), lightLevel: 0, peakNow: null, info: newInfo(), callMs: 0, autoHangMs: null, callLabel: '' };
 export const receiver = new Receiver();
 export const cord = new Cord();
 export const card = new CardState();
