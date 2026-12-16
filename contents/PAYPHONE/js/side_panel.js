@@ -6,10 +6,12 @@ export const BLINK_MS = 500; // 通話中の call のランプ：点 0.5 秒 →
 
 // ランプの点き方。call は番号が1字でもあれば、ほかは使えるときに点く。
 // inCall（call を押して呼び出しが始まってから、公衆電話の画面に戻るまで）は、call 以外が全部消え、call は callMs（押してからの ms）で 0.5 秒ごとに点滅（押した瞬間は点）
-export function lampStates({ number, knobLevels, sliderLevels, inCall = false, callMs = 0 }) {
+export const OVERFLOW_BLINK_MS = 330; // あふれのブザー中の backspace・digit_reset：点 0.33 秒 → 消 0.33 秒
+export function lampStates({ number, knobLevels, sliderLevels, inCall = false, callMs = 0, overflow = false, overflowMs = 0 }) {
   const has = number.length > 0;
   const moved = knobLevels.some((v) => v !== 0) || sliderLevels.some((v) => v !== 0);
   if (inCall) return { call: Math.floor(Math.max(0, callMs) / BLINK_MS) % 2 === 0, backspace: false, digit_reset: false, switch_reset: false, info: false };
+  if (overflow) { const b = Math.floor(Math.max(0, overflowMs) / OVERFLOW_BLINK_MS) % 2 === 0; return { call: false, backspace: b, digit_reset: b, switch_reset: moved, info: true }; }
   return { call: has, backspace: has, digit_reset: has, switch_reset: moved, info: true };
 }
 

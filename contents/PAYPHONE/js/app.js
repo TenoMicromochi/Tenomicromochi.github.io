@@ -97,6 +97,7 @@ async function start() {
     if (state.nixie.update(now)) flags.dirty = true;
     // 呼び出しが始まってからの時間（call のランプの点滅）。点き方が変わったら描き直す
     if (inCallNow()) state.callMs += dtMs; else state.callMs = 0;
+    if (state.overflow) state.overflowMs += dtMs; else state.overflowMs = 0;
     const lampKey = Object.values(lamps()).join();
     if (lampKey !== lastLampKey) { lastLampKey = lampKey; flags.dirty = true; syncControls(); }
     tickInfo(dtMs);

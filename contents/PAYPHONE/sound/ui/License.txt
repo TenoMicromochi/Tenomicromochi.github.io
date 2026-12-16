@@ -11,6 +11,7 @@ Springin’ Sound Stock:
 
 On-Jin ～音人～:
 懐中電灯・点灯02
+警報10
 
 FreeSound:
 Subway ticket machine, insert bills with beeps and dispense single-ride card by SpliceSound

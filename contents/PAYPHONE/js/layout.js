@@ -2,8 +2,8 @@ import { METRICS, DITHERS } from './quantize.js';
 import { COLOR_CHOICES } from './call_screen.js';
 import { OUTCOME_FORCE } from './call_audio.js';
 // 設定（位置・音の選択・音量・倍率）の持ち方・読み書き。
-export const EVENTS = ['dialDown', 'dialUp', 'knobStep', 'sliderStep', 'lampToggle', 'hookUp', 'hookDown', 'cardInsert', 'cardEject', 'cardBeep', 'buttonDown', 'buttonUp', 'ring'];
-export const SOUND_FILES = ['beep-01', 'call', 'card-01', 'card-02', 'card-03', 'card-04', 'click-01', 'click-02', 'click-03', 'click-04', 'hookswitch_down', 'hookswitch_up'];
+export const EVENTS = ['dialDown', 'dialUp', 'knobStep', 'sliderStep', 'lampToggle', 'hookUp', 'hookDown', 'cardInsert', 'cardEject', 'cardBeep', 'buttonDown', 'buttonUp', 'ring', 'overflow'];
+export const SOUND_FILES = ['beep-01', 'buzzer', 'call', 'card-01', 'card-02', 'card-03', 'card-04', 'click-01', 'click-02', 'click-03', 'click-04', 'hookswitch_down', 'hookswitch_up'];
 export const SCALES = ['Auto', '1x', '2x', '3x'];
 export const CORD_LAYERS = ['behindHook', 'between', 'front'];
 export const STORAGE_KEY = 'payphone.layout';
@@ -56,6 +56,7 @@ export const DEFAULT_LAYOUT = {
     buttonDown: 'click-04',
     buttonUp: 'none',
     ring: 'call',
+    overflow: 'buzzer',
   },
 };
 

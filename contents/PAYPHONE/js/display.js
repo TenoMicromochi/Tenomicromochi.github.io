@@ -39,6 +39,12 @@ export function glyphsFromMarker(rgba, W, H) {
 
 // 番号として覚えておく字数の上限（表示の上限 maxDigits とは別。これを超えたら古い字から捨てる）
 export const NUMBER_KEEP = 64;
+// ダイヤルで入る番号の上限（* と # も1桁）。超える押下は番号を増やさず overflow を返す
+export const MAX_NUMBER_DIGITS = 30;
+export function pushDialDigit(number, ch, max = MAX_NUMBER_DIGITS) {
+  if (number.length >= max) return { number, overflow: true };
+  return { number: number + ch, overflow: false };
+}
 
 // バグ表示：番号が max 字を超えたら、表示窓の max 字をすべてバグ文字にする。
 // 桁 p のバグ文字は、その桁の字・1つ前の字・桁の位置・番号の全長を混ぜた整数ハッシュで選ぶ。

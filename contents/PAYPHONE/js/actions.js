@@ -3,11 +3,11 @@
 import { clampSlider } from './slider.js';
 import { callStep } from './side_panel.js';
 import { callSeed, seedKey } from './seed.js';
-import { appendDigit, NUMBER_KEEP } from './display.js';
+import { pushDialDigit } from './display.js';
 import { fxStart, fxActive, fxPressEnd, callLabel } from './call_screen.js';
 import { planCall } from './call_audio.js';
 import { openInfoPage } from './info_ui.js';
-import { layout, scene, player, callSound, state, view, card, receiver, flags, say, syncControls, lamps, clock } from './context.js';
+import { layout, scene, player, callSound, state, view, card, receiver, flags, say, syncControls, lamps, clock, inCallNow } from './context.js';
 
 // ---------- シード ----------
 // 通話のシード（14桁）。ノブは止まる先の段で数える
@@ -33,7 +33,15 @@ export function updateSeed(now) {
 }
 
 // ---------- 番号と通話 ----------
+// あふれのブザーを止める（鳴っていなければ何もしない）
+function stopOverflow() {
+  if (!state.overflow) return;
+  state.overflow = false; state.overflowMs = 0;
+  player.stopLoop('overflow');
+  flags.dirty = true;
+}
 export function setNumber(n) {
+  stopOverflow();
   state.number = n;
   flags.dirty = true;
   say(`Number: ${n}`);
@@ -65,6 +73,7 @@ function callInput(input) {
 // ランプが点いている（使える）ときだけ働く。消えているときは押せるが何もしない
 function panelAction(key) {
   const on = lamps();
+  if (state.overflow && !inCallNow() && (key === 'backspace' || key === 'digit_reset')) on[key] = true; // ブザー中は点滅で消えている間も働く
   if (key === 'call' && state.call === 'ringing') on.call = true; // 呼び出し中は、ランプが消えている間も call で止められる
   if (!on[key]) { say(`${key}: not available`); return; }
   if (key === 'call') callInput('callButton');
@@ -100,7 +109,13 @@ export function dialPress(i) {
   player.playEvent('dialDown');
   if (card.mode !== 'in') { say('Insert a card to dial'); return; } // カードが入るまで番号は増えない（押し込みと音だけ）
   const ch = scene.dial[i].key === 'asterisk' ? '*' : scene.dial[i].key === 'sharp' ? '#' : scene.dial[i].key;
-  state.number = appendDigit(state.number, ch, NUMBER_KEEP);
+  const r = pushDialDigit(state.number, ch);
+  if (r.overflow) {
+    if (!state.overflow) { state.overflow = true; state.overflowMs = 0; player.startLoop('overflow'); flags.dirty = true; syncControls(); }
+    say(`Dial: ${scene.dial[i].label} pressed. Number is full (${state.number.length} digits)`);
+    return;
+  }
+  state.number = r.number;
   callInput('numberChanged');
   say(`Dial: ${scene.dial[i].label} pressed. Number: ${state.number}`);
   syncControls();
@@ -176,6 +191,7 @@ export function cardEvents(events) {
   for (const ev of events) {
     if (ev === 'cardStore') { storeCard(); continue; } // 収納は音なし（EVENTS に無い）
     player.playEvent(ev);
+    if (ev === 'cardEject') stopOverflow();
     if (ev === 'cardInsert') say('Card: inserting');
     if (ev === 'cardEject') { state.lamp = false; say('Card: ejecting'); }
     if (ev === 'cardBeep') { state.lamp = true; say('Card: inserted'); }
