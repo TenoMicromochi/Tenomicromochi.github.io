@@ -1,0 +1,22 @@
+【使い方】
+1. カード差込口をクリックしてテレホンカードを選び、奥まで差し込んでください。
+2. 番号をダイヤルします。ツマミとスライドバーは好きな位置に合わせられます。
+3. ランプ「ВЫЗ.」の隣の赤いボタンを押し、呼び出し音が鳴ったら受話器を取ってください。
+4. つながらないこともあります。つながった通話もやがて切れます。終えるときは右下の End call を押してください。
+5. 返却されたカードを手前へ引き抜くと終了です。
+(同じ番号・ツマミ・スライドバーでも、日付や時間帯によって様子が変わることがあります。)
+
+【ランプ説明】
+ВЫЗ. 発信 / ЗАБ. 1文字消去 / СБР. 番号リセット / ИСХ. ツマミ・バーを戻す / i インフォ
+
+
+[How to use]
+1. Click the card slot, choose a telephone card, and drag it all the way in.
+2. Dial a number. You can set the knobs and sliders wherever you like.
+3. Press the red button next to the "ВЫЗ." lamp, and pick up the receiver while it rings.
+4. Some calls may not connect. Connected calls eventually drop. Click End call at the bottom right to hang up.
+5. Pull the returned card out toward you to finish.
+(Even with the same number, knobs, and sliders, the call may change depending on the date and hour.)
+
+[Lamps]
+ВЫЗ. Call / ЗАБ. Backspace / СБР. Clear number / ИСХ. Reset knobs & sliders / i Info

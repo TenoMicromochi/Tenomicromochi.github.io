@@ -1,0 +1,17 @@
+効果音ラボ:
+「ただいま、電話に出ることができません」
+「お電話ありがとうございます。大変申し訳ございませんが、本日の営業は終了させていただきました。またのご連絡をお待ちしています」
+「おかけになった番号は、電波が届かない場所にあるか、電源が入っておりません」
+電話が切れる1
+
+Springin’ Sound Stock:
+公衆電話受話器上げる
+公衆電話受話器下げる
+電話呼び出し音
+
+On-Jin ～音人～:
+懐中電灯・点灯02
+
+FreeSound:
+Subway ticket machine, insert bills with beeps and dispense single-ride card by SpliceSound
+FX Slideprojector Sounds 01 by PeteBarry

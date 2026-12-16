@@ -1,0 +1,195 @@
+// 電話の操作：ダイヤル・番号・スライドバー・ノブ・ランプ・右のボタン・通話・受話器・カードのイベント・収納・シード。
+// 状態を変え、音を鳴らし、ステータス行に出し、左の欄を合わせ直す。ポインタの受け付けは input.js、左の欄の部品は ui.js。
+import { clampSlider } from './slider.js';
+import { callStep } from './side_panel.js';
+import { callSeed, seedKey } from './seed.js';
+import { appendDigit, NUMBER_KEEP } from './display.js';
+import { fxStart, fxActive, fxPressEnd } from './call_screen.js';
+import { planCall } from './call_audio.js';
+import { openInfoPage } from './info_ui.js';
+import { layout, scene, player, callSound, state, view, card, receiver, flags, say, syncControls, lamps, clock } from './context.js';
+
+// ---------- シード ----------
+// 通話のシード（14桁）。ノブは止まる先の段で数える
+// カードは手元に出してから（away 以外）シードに入る
+const seedInput = () => ({ number: state.number, knobLevels: scene.knobs.map((k) => k.knob.target), sliderLevels: state.sliderLevels, card: card.mode === 'away' ? null : state.cardKind });
+const seedNow = () => callSeed(seedInput());
+// ダイヤル・ノブ・スライドバーの状態が変わるたびに待ち直し、layout.seed.delay 秒変わらなければ state.seed に出す。
+// 変わってから出るまでの間は state.seed = null（欄には waiting）
+const seedWatch = { key: null, at: 0 };
+export function updateSeed(now) {
+  const key = seedKey(seedInput());
+  if (key !== seedWatch.key) {
+    seedWatch.key = key; seedWatch.at = now;
+    if (state.seed !== null) { state.seed = null; syncControls(); }
+    return;
+  }
+  if (state.seed === null && now - seedWatch.at >= layout.seed.delay * 1000) {
+    state.seed = seedNow();
+    if (state.nixie.setSeed(state.seed)) flags.dirty = true;
+    say(`Seed: ${state.seed}`);
+    syncControls();
+  }
+}
+
+// ---------- 番号と通話 ----------
+export function setNumber(n) {
+  state.number = n;
+  flags.dirty = true;
+  say(`Number: ${n}`);
+  callInput('numberChanged');
+  syncControls();
+}
+// 呼び出しを始めたときに通話のシードと今の日時を取り、つながり方・切れる時間を決め、通話の音の素材を選んで読み込みを始める（1回だけ）
+function takeCallSeed() {
+  state.callSeed = seedNow();
+  state.callPlan = planCall(state.callSeed, clock.now(), layout.callOutcome);
+  if (callSound) callSound.begin(state.callSeed, state.callPlan);
+  return state.callSeed;
+}
+// 通話の流れ（side_panel.js の callStep）に入力を渡し、着信音とステータスを合わせる
+function callInput(input) {
+  const r = callStep(state.call, input, { number: state.number });
+  if (r.phase === state.call && !r.acts.length) return;
+  if (state.call === 'idle' && r.phase === 'ringing') state.callMs = 0; // 押した瞬間から点で始める
+  const wasConnected = state.call === 'connected';
+  state.call = r.phase;
+  if (state.call === 'connected' && !wasConnected) fxStart(state.callFx); // 通話画面へ（暗転から）
+  for (const a of r.acts) { if (a === 'ringStart') player.startLoop('ring'); else player.stopLoop('ring'); }
+  if (input !== 'numberChanged' || r.acts.length) say(state.call === 'ringing' ? `Calling ${state.number}... Seed: ${takeCallSeed()}` : state.call === 'connected' ? 'Call: connected' : 'Call: idle');
+  flags.dirty = true;
+  syncControls();
+}
+
+// ---------- 右側のボタン ----------
+// ランプが点いている（使える）ときだけ働く。消えているときは押せるが何もしない
+function panelAction(key) {
+  const on = lamps();
+  if (key === 'call' && state.call === 'ringing') on.call = true; // 呼び出し中は、ランプが消えている間も call で止められる
+  if (!on[key]) { say(`${key}: not available`); return; }
+  if (key === 'call') callInput('callButton');
+  else if (key === 'backspace') setNumber(state.number.slice(0, -1));
+  else if (key === 'digit_reset') setNumber('');
+  else if (key === 'info') openInfoPage(0);
+  else if (key === 'switch_reset') {
+    scene.knobs.forEach((k, i) => setKnobTarget(i, 0));
+    syncControls();
+    state.sliderLevels.forEach((v, i) => setSlider(i, 0, false));
+    say('Knobs and slide bars reset');
+  }
+}
+export function buttonPress(i) {
+  if (state.buttonPushed === i || state.info.open) return;
+  state.buttonPushed = i;
+  flags.dirty = true;
+  player.playEvent('buttonDown');
+  panelAction(scene.buttons[i].key);
+}
+export function buttonRelease() {
+  if (state.buttonPushed < 0) return;
+  state.buttonPushed = -1;
+  flags.dirty = true;
+  player.playEvent('buttonUp');
+}
+
+// ---------- ダイヤル・スライドバー・ノブ・ランプ ----------
+export function dialPress(i) {
+  if (state.dialPushed === i || state.info.open) return;
+  state.dialPushed = i;
+  flags.dirty = true;
+  player.playEvent('dialDown');
+  if (card.mode !== 'in') { say('Insert a card to dial'); return; } // カードが入るまで番号は増えない（押し込みと音だけ）
+  const ch = scene.dial[i].key === 'asterisk' ? '*' : scene.dial[i].key === 'sharp' ? '#' : scene.dial[i].key;
+  state.number = appendDigit(state.number, ch, NUMBER_KEEP);
+  callInput('numberChanged');
+  say(`Dial: ${scene.dial[i].label} pressed. Number: ${state.number}`);
+  syncControls();
+}
+export function dialRelease() {
+  if (state.dialPushed < 0) return;
+  state.dialPushed = -1;
+  flags.dirty = true;
+  player.playEvent('dialUp');
+}
+export function setSlider(i, level, announce = true) {
+  level = clampSlider(level);
+  if (level === state.sliderLevels[i]) return;
+  state.sliderLevels[i] = level;
+  flags.dirty = true;
+  player.playEvent('sliderStep');
+  if (announce) say(`Slide bar ${i + 1}: ${level}`);
+  syncControls();
+}
+export function setLamp(on) {
+  state.lamp = on;
+  flags.dirty = true;
+  player.playEvent('lampToggle');
+  say(`Lamp: ${on ? 'on' : 'off'}`);
+  syncControls();
+}
+export function setKnobTarget(i, level) {
+  const k = scene.knobs[i].knob, before = k.target;
+  k.setTarget(level);
+  flags.dirty = true;
+  if (k.target !== before) syncControls(); // シードとランプは止まる先の段で決まるので、すぐ出し直す
+}
+
+// ---------- 通話画面 ----------
+// 暗転が始まってから公衆電話の画面が戻りきるまで。この間は End call 以外の操作を受け付けない
+export const inCall = () => fxActive(state.callFx);
+export function endCallPress() {
+  if (!fxPressEnd(state.callFx, layout.callFx)) return false;
+  player.playEvent('buttonDown');
+  say('Call: ending');
+  flags.dirty = true;
+  syncControls();
+  return true;
+}
+// 左の欄の Lift / Hang。通話画面の間は何もしない
+export function liftOrHang() {
+  if (state.info.open) return;
+  if (inCall()) { say('In call: use End call'); return; }
+  toggleReceiver();
+}
+
+// ---------- 受話器 ----------
+export function playAll(events) { events.forEach((ev) => player.playEvent(ev)); }
+// 受話器はクリックで取る／掛けるを切り替えるだけ（Y 方向の動きのみ。ドラッグはしない）
+// 呼び出し中でないときに取った受話器は、AUTO_HANG_MS 後にひとりでに下がる（2026-12-17 Kaname）。
+// 上げたまま call を押して呼び出しと受話器がずれるのを防ぐ。ひとりでに下がるときはカードを出さない
+export const AUTO_HANG_MS = 500;
+export function toggleReceiver({ auto = false } = {}) {
+  if (receiver.hung) {
+    state.autoHangMs = state.call === 'ringing' ? null : AUTO_HANG_MS;
+    playAll(receiver.startLift(layout)); say('Receiver: lifted'); callInput('lift');
+  } else {
+    state.autoHangMs = null;
+    receiver.hang(layout); say(auto ? 'Receiver: put back' : 'Receiver: hanging up'); callInput('hang');
+    if (!auto && card.mode === 'in') state.ejectOnHang = true; // 掛け終わったらカードを出す
+  }
+  flags.dirty = true;
+}
+
+// ---------- カード ----------
+// card.js が返したイベントに、音・ランプ・ステータスを合わせる
+export function cardEvents(events) {
+  for (const ev of events) {
+    if (ev === 'cardStore') { storeCard(); continue; } // 収納は音なし（EVENTS に無い）
+    player.playEvent(ev);
+    if (ev === 'cardInsert') say('Card: inserting');
+    if (ev === 'cardEject') { state.lamp = false; say('Card: ejecting'); }
+    if (ev === 'cardBeep') { state.lamp = true; say('Card: inserted'); }
+  }
+  if (events.length) { flags.dirty = true; syncControls(); }
+}
+
+// 引き抜いたカードをしまい、番号・通話・カードの種類を戻す（ノブとスライドバーはそのまま。2026-12-15 Kaname）
+function storeCard() {
+  state.cardKind = null;
+  view.cardSrc = view.cardSrcBlue;
+  state.ejectOnHang = false;
+  setNumber('');
+  // 管も待たずにすぐ今のシードに替える（ノブ・スライドバーも 0 なら 000-0000 / 000-0000。次の updateSeed で出る）
+  seedWatch.key = seedKey(seedInput()); seedWatch.at = -Infinity; state.seed = null;
+  say('Card: stored. Ready');
+}

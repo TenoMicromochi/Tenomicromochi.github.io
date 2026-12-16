@@ -1,0 +1,40 @@
+/* サイト版（SODENMIR）だけの見た目。左の欄は無く、上部ナビ（menu.js）の下に絵とボタンの行を置く */
+html, body { height: 100%; }
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+#stage {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+#screen { margin: auto auto 0; flex: none; }
+/* 入りきらない倍率では #stage の中で横にスクロールする。ボタンの行は見えている幅の中央に留める */
+#scale-bar {
+  position: sticky;
+  left: 0;
+  flex: none;
+  width: 100%;
+  margin: 0 0 auto;
+  padding: 8px 8px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+#scale-bar .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+#scale-bar .btn[aria-pressed="false"] { background: transparent; color: var(--accent); }
+#scale-bar .btn[aria-pressed="false"]:hover { background: var(--hover); }
+#scale-bar .btn[aria-pressed="true"]:hover { background: var(--accent2); }
+/* 全画面：背景は黒、ボタンの行は隠す。絵は上下左右の中央 */
+#stage:fullscreen { background: #000; overflow: hidden; }
+#stage:fullscreen #screen { margin: auto; }
+#stage:fullscreen #scale-bar { display: none; }

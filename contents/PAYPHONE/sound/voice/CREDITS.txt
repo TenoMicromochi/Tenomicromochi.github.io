@@ -1,0 +1,218 @@
+01_base/B-01_cassette_tape_hiss_871027.mp3 | Cassette Tape Hiss by Robo9418 -- https://freesound.org/s/871027/ -- License: Creative Commons 0
+01_base/B-02_flutter_ambience_1_dca_tape_design_a_634916.mp3 | Flutter Ambience 1 DCA Tape Design.aif by darcyadam -- https://freesound.org/s/634916/ -- License: Creative Commons 0
+01_base/B-03_fluorescent_light_hum_buzz1_flac_637541.mp3 | fluorescent light hum buzz1.flac by kyles -- https://freesound.org/s/637541/ -- License: Creative Commons 0
+01_base/B-04_fluorescent_light_hum_buzz4_flac_637544.mp3 | fluorescent light hum buzz4.flac by kyles -- https://freesound.org/s/637544/ -- License: Creative Commons 0
+01_base/B-05_60hz_electrical_mains_hum_733737.mp3 | 60Hz electrical mains hum by chungus43A -- https://freesound.org/s/733737/ -- License: Creative Commons 0
+01_base/B-06_stm3_growl_loop_wet_mp3_82773.mp3 | STM3_growl_loop_wet.mp3 by Sikoses -- https://freesound.org/s/82773/ -- License: Attribution 3.0
+01_base/B-07_bad_connection_via_speakerphone_from_403840.mp3 | Bad-connection via speakerphone (from Freesound #403476).wav by Timbre -- https://freesound.org/s/403840/ -- License: Creative Commons 0
+01_base/B-08_schizoid_radio_static_industrial_sfx_724701.mp3 | Schizoid Radio Static - Industrial SFX by 9voltplasma -- https://freesound.org/s/724701/ -- License: Creative Commons 0
+01_base/B-09_buzzy_radio_static_industrial_sfx_724702.mp3 | Buzzy Radio Static - Industrial SFX by 9voltplasma -- https://freesound.org/s/724702/ -- License: Creative Commons 0
+01_base/B-10_vinyl_start_crackle_1_339447.mp3 | Vinyl start crackle 1 by lulyc -- https://freesound.org/s/339447/ -- License: Attribution 3.0
+01_base/B-11_vinyl_start_crackle_2_339452.mp3 | Vinyl start crackle 2 by lulyc -- https://freesound.org/s/339452/ -- License: Attribution 3.0
+01_base/B-12_room_tone_large_industrial_heavy_ven_453540.mp3 | room tone large industrial heavy ventilation fan like inflated building2.flac by kyles -- https://freesound.org/s/453540/ -- License: Creative Commons 0
+01_base/B-13_ventilation_fan_ext_scratchy3_close_454269.mp3 | ventilation fan ext scratchy3 close.flac by kyles -- https://freesound.org/s/454269/ -- License: Creative Commons 0
+01_base/B-14_vent_air_conditioner_clean_rattle_hu_637930.mp3 | vent air conditioner clean rattle hum.flac by kyles -- https://freesound.org/s/637930/ -- License: Creative Commons 0
+01_base/B-15_large_refrigerator_compressor_hum_1_740110.mp3 | Large Refrigerator compressor hum 1 by FOSSarts -- https://freesound.org/s/740110/ -- License: Creative Commons 0
+01_base/B-16_ambpubl_cinematis_fieldrecording_tun_839652.mp3 | AMBPubl_Cinematis_FieldRecording_TunnelAmbience_Close by guidofm -- https://freesound.org/s/839652/ -- License: Creative Commons 0
+01_base/B-17_greenwich_foot_tunnel_1_178827.mp3 | Greenwich Foot Tunnel 1 by icmusic -- https://freesound.org/s/178827/ -- License: Attribution 4.0
+01_base/B-18_drops_falling_into_a_sewer_ansan_si_790826.mp3 | Drops falling into a sewer, Ansan-si, South Korea by kynodelia -- https://freesound.org/s/790826/ -- License: Creative Commons 0
+01_base/B-19_rain_hitting_window_8_869850.mp3 | Rain_Hitting_Window_8 by SignatureSoundsOrg -- https://freesound.org/s/869850/ -- License: Creative Commons 0
+01_base/B-20_boiler_room_164746.mp3 | boiler room by rucisko -- https://freesound.org/s/164746/ -- License: Creative Commons 0
+01_base/B-21_tone_sine_o_tron_wav_7444.mp3 | tone - sine-o-tron.wav by room -- https://freesound.org/s/7444/ -- License: Attribution 4.0
+01_base/B-22_layers_023_industrial_drone_99_flac_126088.mp3 | LAYERS 023 - Industrial drone-99.flac by Jovica -- https://freesound.org/s/126088/ -- License: Attribution 4.0
+01_base/B-23_layers_023_industrial_drone_44_flac_123161.mp3 | LAYERS 023 - Industrial drone-44.flac by Jovica -- https://freesound.org/s/123161/ -- License: Attribution 4.0
+01_base/B-24_metal_space_drone_711341.mp3 | Metal Space Drone by be-steele -- https://freesound.org/s/711341/ -- License: Attribution 4.0
+01_base/B-25_20190323_howling_wind_014_wav_464466.mp3 | 20190323.howling.wind.014.wav by dobroide -- https://freesound.org/s/464466/ -- License: Attribution 4.0
+01_base/B-26_horror_ambience_02_170326_1112_wav_534302.mp3 | horror ambience 02 170326_1112.wav by klankbeeld -- https://freesound.org/s/534302/ -- License: Attribution 4.0
+01_base/B-27_horror_ambience_01_170326_1112_wav_534204.mp3 | horror ambience 01 170326_1112.wav by klankbeeld -- https://freesound.org/s/534204/ -- License: Attribution 4.0
+01_base/B-28_fire_crackle_with_roaring_chimney_363091.mp3 | Fire Crackle with Roaring Chimney by TheWoodlandNomad -- https://freesound.org/s/363091/ -- License: Creative Commons 0
+01_base/B-29_luffy_fire1_wav_17290.mp3 | luffy_fire1.wav by luffy -- https://freesound.org/s/17290/ -- License: Attribution 4.0
+01_base/B-30_fire_five_wav_449048.mp3 | Fire Five.wav by CountryRoadFilms -- https://freesound.org/s/449048/ -- License: Attribution 3.0
+01_base/B-31_37_17_boiling_water_wav_420228.mp3 | 37 - 17 Boiling water.wav by 14FPanska_Nemec_Petr -- https://freesound.org/s/420228/ -- License: Creative Commons 0
+01_base/B-32_01_boiling_water_wav_461213.mp3 | 01_Boiling_Water.wav by 15GPanskaSupsakPatrik -- https://freesound.org/s/461213/ -- License: Creative Commons 0
+01_base/B-33_sea_waves_underwater_back_and_forth_705058.mp3 | Sea waves underwater, back and forth, close to the rocks with water bubbles by felix.blume -- https://freesound.org/s/705058/ -- License: Creative Commons 0
+01_base/B-34_bubbles_10mm_wav_113700.mp3 | Bubbles 10mm.wav by Benboncan -- https://freesound.org/s/113700/ -- License: Attribution 4.0
+01_base/B-35_dark_cave_horns_fantasy_creatures_wa_609422.mp3 | Dark Cave Horns Fantasy Creatures War Thriller Scary Atmo Ambience Atmosphere Surround.wav by szegvari -- https://freesound.org/s/609422/ -- License: Creative Commons 0
+01_base/B-36_metal_creaking_wav_445778.mp3 | Metal creaking.WAV by DDT197 -- https://freesound.org/s/445778/ -- License: Creative Commons 0
+01_base/B-37_the_metal_groans_strain_noise_2_885056.mp3 | The metal groans. Strain noise 2. by tosha73 -- https://freesound.org/s/885056/ -- License: Attribution 4.0
+01_base/B-38_sattic_horror_tension_drone_871720.mp3 | SATTIC - Horror Tension Drone by zawert -- https://freesound.org/s/871720/ -- License: Creative Commons 0
+01_base/B-39_crog_horror_tension_drone_871715.mp3 | CROG - Horror Tension Drone by zawert -- https://freesound.org/s/871715/ -- License: Creative Commons 0
+02_layer_a/LA-01_number_station_the_buzzer_uvb_76_241419.mp3 | Number Station The Buzzer (UVB-76) by Poyekhali -- https://freesound.org/s/241419/ -- License: Attribution 3.0
+02_layer_a/LA-02_m03morse_wav_255771.mp3 | M03Morse.wav by kwahmah_02 -- https://freesound.org/s/255771/ -- License: Attribution 3.0
+02_layer_a/LA-03_shortwave_radio_static_tuning_faint_845140.mp3 | Shortwave Radio Static - Tuning & Faint Voices (Lo-Fi Mono) by Funkelfang -- https://freesound.org/s/845140/ -- License: Attribution 4.0
+02_layer_a/LA-04_radio19_wav_615177.mp3 | radio19.wav by theplax -- https://freesound.org/s/615177/ -- License: Attribution 4.0
+02_layer_a/LA-05_comcam_8mm_movie_projector_rus_01_kv_830217.mp3 | COMCam_8mm Movie Projector (Rus') 01_KVV AUDIO_FREE by KVV_Audio -- https://freesound.org/s/830217/ -- License: Attribution 4.0
+02_layer_a/LA-06_geiger_counter_hotspot_extreme_2_555932.mp3 | Geiger Counter Hotspot (Extreme 2) by cookies+policy -- https://freesound.org/s/555932/ -- License: Creative Commons 0
+02_layer_a/LA-07_numbers_station_sw_7_25mhz_0945_24_j_161693.mp3 | Numbers Station SW 7.25MHz (0945 24 July 2012) by mugwood -- https://freesound.org/s/161693/ -- License: Creative Commons 0
+02_layer_a/LA-08_e11_wav_254233.mp3 | E11.wav by kwahmah_02 -- https://freesound.org/s/254233/ -- License: Attribution 3.0
+02_layer_a/LA-09_uuuu_a_radio_picture_uuuu_20wpm_900h_832759.mp3 | UUUU A RADIO PICTURE UUUU_20WPM  900Hz 90% by SieuAmThanh -- https://freesound.org/s/832759/ -- License: Creative Commons 0
+02_layer_a/LA-10_freesound_20wpm_800hz_90_832760.mp3 | FREESOUND 20WPM 800Hz 90% by SieuAmThanh -- https://freesound.org/s/832760/ -- License: Creative Commons 0
+02_layer_a/LA-11_dial_up_sound_mp3_flac_658932.mp3 | Dial-up_sound.mp3.flac by thearchiveguy99 -- https://freesound.org/s/658932/ -- License: Creative Commons 0
+02_layer_a/LA-12_dialup_wav_65786.mp3 | dialup.wav by lintphishx -- https://freesound.org/s/65786/ -- License: Attribution 3.0
+02_layer_a/LA-13_fax_wav_15427.mp3 | Fax.wav by LG -- https://freesound.org/s/15427/ -- License: Attribution 4.0
+02_layer_a/LA-14_comradio_tuning_am_radio_nicholas_ju_805392.mp3 | COMRadio_Tuning, AM Radio_Nicholas Judy_TDC by designerschoice -- https://freesound.org/s/805392/ -- License: Attribution 4.0
+02_layer_a/LA-15_am_radio_in_car_wav_396512.mp3 | AM Radio in Car.wav by kev_durr -- https://freesound.org/s/396512/ -- License: Attribution 4.0
+02_layer_a/LA-16_half_second_kitchen_clock_ticks_mp3_675679.mp3 | Half second kitchen clock ticks.mp3 by nightcustard -- https://freesound.org/s/675679/ -- License: Attribution 4.0
+02_layer_a/LA-17_ticking_smiths_car_clock_675681.mp3 | Ticking Smiths car clock by nightcustard -- https://freesound.org/s/675681/ -- License: Attribution 4.0
+02_layer_a/LA-18_comav_blue_snowball_microphone_cu_pr_836690.mp3 | COMAv-Blue Snowball Microphone, CU_Projector, Film, 8mm, Super 8, Position Reel Arm_Nicholas Judy_TDC by designerschoice -- https://freesound.org/s/836690/ -- License: Attribution 4.0
+02_layer_a/LA-19_comtype_mechmisc_line_roating_mechan_761342.mp3 | COMType_MECHMisc_Line_Roating_Mechanical_Typewriter_03 by CallFlan -- https://freesound.org/s/761342/ -- License: Creative Commons 0
+02_layer_a/LA-20_mancunian_dot_matrix_printer_322125.mp3 | Mancunian dot matrix printer by azumarill -- https://freesound.org/s/322125/ -- License: Attribution 3.0
+02_layer_a/LA-21_heart_rate_normal_increased_rate_car_210793.mp3 | Heart Rate - Normal, Increased Rate, Cardiac Arrest, Flatline.mp3 by thegreatperson -- https://freesound.org/s/210793/ -- License: Creative Commons 0
+02_layer_a/LA-22_heart_monitor_2_641918.mp3 | Heart Monitor 2 by KodyTron -- https://freesound.org/s/641918/ -- License: Attribution 4.0
+02_layer_a/LA-23_multiple_siren_324276.mp3 | multiple siren by Kostrava -- https://freesound.org/s/324276/ -- License: Creative Commons 0
+02_layer_a/LA-24_car_alarm_siren_383219.mp3 | Car Alarm Siren by Kinoton -- https://freesound.org/s/383219/ -- License: Creative Commons 0
+02_layer_a/LA-25_optical_theremin_6_osc_shaper_infilt_806631.mp3 | Optical Theremin 6 Osc Shaper Infiltrated-033.wav by CVLTIV8R -- https://freesound.org/s/806631/ -- License: Creative Commons 0
+02_layer_a/LA-26_reactor_core_hum_loop_883849.mp3 | Reactor Core Hum Loop by Qvantor -- https://freesound.org/s/883849/ -- License: Creative Commons 0
+02_layer_a/LA-27_murky_drowning_9_839273.mp3 | Murky Drowning 9 by DiscordantScraps -- https://freesound.org/s/839273/ -- License: Attribution 4.0
+02_layer_a/LA-28_murky_drowning_8_839272.mp3 | Murky Drowning 8 by DiscordantScraps -- https://freesound.org/s/839272/ -- License: Attribution 4.0
+02_layer_a/LA-29_murky_drowning_7_839271.mp3 | Murky Drowning 7 by DiscordantScraps -- https://freesound.org/s/839271/ -- License: Attribution 4.0
+02_layer_a/LA-30_water_gurgling_and_water_tap_wav_144276.mp3 | water gurgling and water tap.wav by Zabuhailo -- https://freesound.org/s/144276/ -- License: Creative Commons 0
+02_layer_a/LA-31_water_stream_gurgling_between_rocks1_454326.mp3 | water stream gurgling between rocks1.flac by kyles -- https://freesound.org/s/454326/ -- License: Creative Commons 0
+02_layer_a/LA-32_bugs_flies_flies_on_horse_s_face_wit_399244.mp3 | bugs - flies - flies on horse's face with fly mask.wav by Anthousai -- https://freesound.org/s/399244/ -- License: Creative Commons 0
+02_layer_a/LA-33_230811_2528_fr_hundred_of_flies_wav_700922.mp3 | 230811_2528_FR_Hundred_of_flies.wav by kevp888 -- https://freesound.org/s/700922/ -- License: Attribution 4.0
+02_layer_a/LA-34_creatures_low_with_insects_wav_175223.mp3 | creatures-low-with-insects.wav by MinigunFiend -- https://freesound.org/s/175223/ -- License: Creative Commons 0
+02_layer_a/LA-35_dragging_dropping_chains_prisoner_fo_573674.mp3 | Dragging dropping chains prisoner foley 07.mp3 by TRP -- https://freesound.org/s/573674/ -- License: Creative Commons 0
+02_layer_a/LA-36_dragging_the_chains_wet_aif_115116.mp3 | Dragging the Chains Wet.aif by kantouth -- https://freesound.org/s/115116/ -- License: Attribution 4.0
+02_layer_a/LA-37_people_out_of_breath_dance_studio_390002.mp3 | people out of breath- dance studio by morganveilleux -- https://freesound.org/s/390002/ -- License: Creative Commons 0
+02_layer_a/LA-38_heart_and_breath_730957.mp3 | Heart and Breath by SoundBiterSFX -- https://freesound.org/s/730957/ -- License: Creative Commons 0
+02_layer_a/LA-39_knocking_pounding_and_knob_rattling_861005.mp3 | knocking - pounding and knob rattling by Tysto -- https://freesound.org/s/861005/ -- License: Attribution 4.0
+02_layer_a/LA-40_pound_door_wav_587300.mp3 | pound door.WAV by rabban625 -- https://freesound.org/s/587300/ -- License: Creative Commons 0
+02_layer_a/LA-41_001_dog_running_up_and_past_panting_574468.mp3 | 001 - Dog Running Up and Past, Panting.wav by Trashcan_Studios -- https://freesound.org/s/574468/ -- License: Attribution 4.0
+03_layer_b/LB-01_four_voices_whispering_6_wecho_wav_193818.mp3 | Four_Voices_Whispering_6_wEcho.wav by geoneo0 -- https://freesound.org/s/193818/ -- License: Creative Commons 0
+03_layer_b/LB-02_four_voices_whispering_3_wav_193810.mp3 | Four_Voices_Whispering_3.wav by geoneo0 -- https://freesound.org/s/193810/ -- License: Creative Commons 0
+03_layer_b/LB-03_ghost_metro_train_01_haunted_tunnel_857618.mp3 | Ghost Metro Train 01 – Haunted Tunnel Ambience by TommasoMotteran -- https://freesound.org/s/857618/ -- License: Attribution 4.0
+03_layer_b/LB-04_japanese_railroad_crossing_gate_clos_872621.mp3 | Japanese Railroad Crossing - Gate Closing, Train Passing and Opening by KoimeMatsuchiya -- https://freesound.org/s/872621/ -- License: Creative Commons 0
+03_layer_b/LB-05_summer_cicada_400179.mp3 | Summer Cicada by harrietniamh -- https://freesound.org/s/400179/ -- License: Attribution 4.0
+03_layer_b/LB-06_220531_fly_buzzing_in_window_short_r_717567.mp3 | 220531 Fly buzzing in window, short, R-07 by TRP -- https://freesound.org/s/717567/ -- License: Creative Commons 0
+03_layer_b/LB-07_music_box_creepy_693725.mp3 | Music Box Creepy by composingatnight -- https://freesound.org/s/693725/ -- License: Creative Commons 0
+03_layer_b/LB-08_voice_of_korea_2014_07_31t19_10_09z_260686.mp3 | Voice_of_Korea_2014-07-31T19-10-09Z_12015.1kHz.wav by AlienXXX -- https://freesound.org/s/260686/ -- License: Attribution 4.0
+03_layer_b/LB-09_voice_of_iran_2014_07_31t19_09_00z_1_260158.mp3 | Voice_of_Iran_2014-07-31T19-09-00Z_11985.0kHz.wav by AlienXXX -- https://freesound.org/s/260158/ -- License: Attribution 4.0
+03_layer_b/LB-10_muffled_voices_mp3_614573.mp3 | Muffled voices.mp3 by lavenderlux -- https://freesound.org/s/614573/ -- License: Creative Commons 0
+03_layer_b/LB-11_adult_crowd_ambiance_02_wav_261469.mp3 | adult_crowd_ambiance_02.wav by joedeshon -- https://freesound.org/s/261469/ -- License: Creative Commons 0
+03_layer_b/LB-12_creepy_reverse_loop_mp3_250187.mp3 | creepy reverse loop.mp3 by blainksaint -- https://freesound.org/s/250187/ -- License: Creative Commons 0
+03_layer_b/LB-13_reversed_voice_513928.mp3 | Reversed Voice by komit.wav -- https://freesound.org/s/513928/ -- License: Creative Commons 0
+03_layer_b/LB-14_creepy_girl_chanting_132072.mp3 | creepy girl chanting  by theartisticfellow -- https://freesound.org/s/132072/ -- License: Creative Commons 0
+03_layer_b/LB-15_children_s_toys_laughing_483159.mp3 | Children's Toys Laughing by f-r-a-g-i-l-e -- https://freesound.org/s/483159/ -- License: Creative Commons 0
+03_layer_b/LB-16_crows_cawing_437345.mp3 | Crows Cawing by giddster -- https://freesound.org/s/437345/ -- License: Creative Commons 0
+03_layer_b/LB-17_crickets_close_and_distant_night_523438.mp3 | Crickets Close and Distant Night by Clearwavsound -- https://freesound.org/s/523438/ -- License: Attribution 3.0
+03_layer_b/LB-18_frogs_lake_night_spot_1_wav_586936.mp3 | frogs lake night spot 1.wav by KrystianPawlowski -- https://freesound.org/s/586936/ -- License: Attribution 4.0
+03_layer_b/LB-19_wind_chimes_2_loud_437336.mp3 | Wind chimes 2 (loud) by giddster -- https://freesound.org/s/437336/ -- License: Creative Commons 0
+03_layer_b/LB-20_squeaky_exterior_door_to_elevated_ny_260190.mp3 | Squeaky exterior door to elevated NYC subway station.wav by SpliceSound -- https://freesound.org/s/260190/ -- License: Creative Commons 0
+03_layer_b/LB-21_2x_speed_tape_drum_loop_wav_173288.mp3 | 2x Speed Tape Drum Loop.wav by Puniho -- https://freesound.org/s/173288/ -- License: Attribution 3.0
+03_layer_b/LB-22_taped_drum_loop130bpm_wav_173287.mp3 | Taped Drum Loop130bpm.wav by Puniho -- https://freesound.org/s/173287/ -- License: Attribution 3.0
+03_layer_b/LB-23_piano_os_detuned_uk_d_4_868541.mp3 | Piano OS - Detuned UK - D#4 by Sadiquecat -- https://freesound.org/s/868541/ -- License: Creative Commons 0
+03_layer_b/LB-24_elevator_ambience_wav_389661.mp3 | Elevator; ambience.wav by TylerAM -- https://freesound.org/s/389661/ -- License: Creative Commons 0
+03_layer_b/LB-25_hit_scratch_distant_cheer_aiff_109742.mp3 | hit scratch distant cheer.aiff by SoundCollectah -- https://freesound.org/s/109742/ -- License: Creative Commons 0
+03_layer_b/LB-26_torturous_hell_soundscape_v1_785700.mp3 | Torturous Hell Soundscape v1 by thompsonse -- https://freesound.org/s/785700/ -- License: Creative Commons 0
+03_layer_b/LB-27_hell_screams_wav_346295.mp3 | Hell screams.wav by InSintesi -- https://freesound.org/s/346295/ -- License: Attribution 4.0
+03_layer_b/LB-28_multiple_female_screams_393488.mp3 | Multiple Female Screams by megmcduffee -- https://freesound.org/s/393488/ -- License: Creative Commons 0
+03_layer_b/LB-29_crowd_screaming_sound_effect_745201.mp3 | Crowd screaming sound effect by Mastersoundboy2005 -- https://freesound.org/s/745201/ -- License: Creative Commons 0
+03_layer_b/LB-30_large_crowd_outdoor_screaming_and_ye_214147.mp3 | Large crowd outdoor screaming and yelling during a meeting in the street of Mexico City by felix.blume -- https://freesound.org/s/214147/ -- License: Creative Commons 0
+03_layer_b/LB-31_human_male_scream_small_group_tortur_173942.mp3 | human male scream small group torture panic.mp3 by JohnsonBrandEditing -- https://freesound.org/s/173942/ -- License: Creative Commons 0
+03_layer_b/LB-32_male_scream_pain_torture_wav_530471.mp3 | male scream pain torture.wav by martian -- https://freesound.org/s/530471/ -- License: Creative Commons 0
+03_layer_b/LB-34_evp_are_you_happy_no_are_you_at_peac_268138.mp3 | EVP Are you happy NO are you at peace YES.mp3 by southlandghosthunter -- https://freesound.org/s/268138/ -- License: Creative Commons 0
+03_layer_b/LB-35_gibberish_mumbling_and_whispering_ai_346638.mp3 | gibberish mumbling and whispering.aif by frosthardr -- https://freesound.org/s/346638/ -- License: Creative Commons 0
+03_layer_b/LB-36_conspiracy_whispers_music_761524.mp3 | Conspiracy Whispers (music) by Valerie-Vivegnis -- https://freesound.org/s/761524/ -- License: Attribution 4.0
+03_layer_b/LB-37_ghostly_whispers_316797.mp3 | Ghostly Whispers by dimbark1 -- https://freesound.org/s/316797/ -- License: Creative Commons 0
+03_layer_b/LB-38_ghostly_whispering_194628.mp3 | Ghostly Whispering by qubodup -- https://freesound.org/s/194628/ -- License: Creative Commons 0
+03_layer_b/LB-39_more_groans_and_screams_255323.mp3 | More groans and screams    by waxsocks -- https://freesound.org/s/255323/ -- License: Creative Commons 0
+03_layer_b/LB-40_grunting_agony_for_use_in_a_film_564253.mp3 | Grunting/Agony for use in a film by beavis_and_butthead_fan_2001 -- https://freesound.org/s/564253/ -- License: Creative Commons 0
+03_layer_b/LB-41_dissonant_choir_rise_001_376671.mp3 | Dissonant Choir Rise 001 by MeijstroAudio -- https://freesound.org/s/376671/ -- License: Attribution 4.0
+03_layer_b/LB-42_dissonant_choir_rise_002_376771.mp3 | Dissonant Choir Rise 002 by MeijstroAudio -- https://freesound.org/s/376771/ -- License: Attribution 4.0
+03_layer_b/LB-43_dramatic_choir_1_wav_46712.mp3 | Dramatic choir 1.wav by jobro -- https://freesound.org/s/46712/ -- License: Attribution 3.0
+03_layer_b/LB-44_creepy_singing_394931.mp3 | Creepy singing by giddster -- https://freesound.org/s/394931/ -- License: Creative Commons 0
+03_layer_b/LB-45_singing_ghosts_ii_487629.mp3 | Singing Ghosts II by NicknameLarry -- https://freesound.org/s/487629/ -- License: Creative Commons 0
+03_layer_b/LB-46_ghost_tease_wav_210829.mp3 | ghost_tease.wav by Diboz -- https://freesound.org/s/210829/ -- License: Creative Commons 0
+03_layer_b/LB-47_sad_ghost_voice_725112.mp3 | Sad ghost voice by giddster -- https://freesound.org/s/725112/ -- License: Creative Commons 0
+04_decor_a/DA-01_cell_phone_interference_noise_2_wav_50700.mp3 | Cell Phone Interference Noise 2.wav by RutgerMuller -- https://freesound.org/s/50700/ -- License: Creative Commons 0
+04_decor_a/DA-02_cell_phone_interference_noise_1_wav_50699.mp3 | Cell Phone Interference Noise 1.wav by RutgerMuller -- https://freesound.org/s/50699/ -- License: Creative Commons 0
+04_decor_a/DA-03_ewater_drip_echo_mp3_26921.mp3 | Ewater_drip-echo.mp3 by roscoetoon -- https://freesound.org/s/26921/ -- License: Attribution 3.0
+04_decor_a/DA-04_metal_door_opening_closing_horror_so_529720.mp3 | Metal Door Opening & Closing Horror Sound (2).wav by iammokhtari -- https://freesound.org/s/529720/ -- License: Creative Commons 0
+04_decor_a/DA-05_doorgate_squeak_02_mp3_508864.mp3 | DoorGate Squeak 02.MP3 by HewlettArtistry -- https://freesound.org/s/508864/ -- License: Creative Commons 0
+04_decor_a/DA-06_knock_window_glass_aiff_124536.mp3 | knock-window-glass.aiff by stereostereo -- https://freesound.org/s/124536/ -- License: Attribution 4.0
+04_decor_a/DA-07_glitch_noise_burst_881738.mp3 | Glitch Noise Burst by Qvantor -- https://freesound.org/s/881738/ -- License: Creative Commons 0
+04_decor_a/DA-08_tv_static_burst_881756.mp3 | TV Static Burst by Qvantor -- https://freesound.org/s/881756/ -- License: Creative Commons 0
+04_decor_a/DA-09_microphone_feedback2_269447.mp3 | microphone_feedback2 by zerolagtime -- https://freesound.org/s/269447/ -- License: Attribution 4.0
+04_decor_a/DA-10_rotary_phone_ring_no_bell_loopable_556498.mp3 | Rotary Phone Ring No Bell loopable by cookies+policy -- https://freesound.org/s/556498/ -- License: Creative Commons 0
+04_decor_a/DA-11_rotary_phone_pick_up_and_hang_up_swi_556493.mp3 | Rotary Phone Pick up and Hang up Swiflty by cookies+policy -- https://freesound.org/s/556493/ -- License: Creative Commons 0
+04_decor_a/DA-12_openscad_dtmf2_wav_427960.mp3 | OpenSCAD DTMF2.wav by MichaelAtOz -- https://freesound.org/s/427960/ -- License: Creative Commons 0
+04_decor_a/DA-13_dtmf_dialing_3_857829.mp3 | DTMF Dialing 3 by ElevatorFan2020 -- https://freesound.org/s/857829/ -- License: Creative Commons 0
+04_decor_a/DA-14_whereyouare_wav_620523.mp3 | whereyouare.wav by theplax -- https://freesound.org/s/620523/ -- License: Attribution 4.0
+04_decor_a/DA-15_thankyou_wav_620521.mp3 | thankyou.wav by theplax -- https://freesound.org/s/620521/ -- License: Attribution 4.0
+04_decor_a/DA-16_electric_sparks_881276.mp3 | Electric Sparks by Qvantor -- https://freesound.org/s/881276/ -- License: Creative Commons 0
+04_decor_a/DA-17_tape_deck_rewind_short_845649.mp3 | Tape Deck Rewind Short by j_soundeffects -- https://freesound.org/s/845649/ -- License: Attribution 4.0
+04_decor_a/DA-18_cassette_tape_deck_rewind_slow_start_452903.mp3 | cassette tape deck rewind slow +start, stop clicks.flac by kyles -- https://freesound.org/s/452903/ -- License: Creative Commons 0
+04_decor_a/DA-19_marvel_s_16_camera_shutter_wav_579878.mp3 | Marvel S-16 Camera Shutter.wav by yfjesse -- https://freesound.org/s/579878/ -- License: Creative Commons 0
+04_decor_a/DA-20_door_knock_18_wav_193834.mp3 | Door Knock - 18.wav by Ligidium -- https://freesound.org/s/193834/ -- License: Creative Commons 0
+04_decor_a/DA-21_door_knock_14_wav_193832.mp3 | Door Knock - 14.wav by Ligidium -- https://freesound.org/s/193832/ -- License: Creative Commons 0
+04_decor_a/DA-22_metal_scrape03_wav_182348.mp3 | metal_scrape03.wav by Claire.H -- https://freesound.org/s/182348/ -- License: Attribution 3.0
+04_decor_a/DA-23_metalscrape_2_wav_534849.mp3 | MetalScrape_2.wav by deerlord -- https://freesound.org/s/534849/ -- License: Creative Commons 0
+04_decor_a/DA-24_chain_rattling_2_401621.mp3 | Chain Rattling - 2 by Roxis_Boy -- https://freesound.org/s/401621/ -- License: Creative Commons 0
+04_decor_a/DA-25_light_wood_surface_hard_scratching_1_477714.mp3 | Light Wood Surface Hard Scratching 1_5 by Joao_Janz -- https://freesound.org/s/477714/ -- License: Creative Commons 0
+04_decor_a/DA-26_creak_floorboard_21_wav_164506.mp3 | Creak_floorboard 21.wav by deleted_user_2104797 -- https://freesound.org/s/164506/ -- License: Creative Commons 0
+04_decor_a/DA-27_elevator_ding_879807.mp3 | Elevator Ding by Qvantor -- https://freesound.org/s/879807/ -- License: Creative Commons 0
+04_decor_a/DA-28_sliding_metal_rob_against_copper_pip_415144.mp3 | Sliding Metal Rob Against Copper Pipe (Sounds like Sword) by Smukey9 -- https://freesound.org/s/415144/ -- License: Creative Commons 0
+04_decor_a/DA-29_light_switch03_870282.mp3 | light_switch03 by funkysandwich -- https://freesound.org/s/870282/ -- License: Creative Commons 0
+04_decor_a/DA-30_head_struggling_under_water_slower_s_406670.mp3 | Head struggling under water_slower speed.wav by tlcolbe -- https://freesound.org/s/406670/ -- License: Creative Commons 0
+04_decor_a/DA-31_head_struggling_under_water_faster_s_406666.mp3 | Head struggling under water_faster speed.wav by tlcolbe -- https://freesound.org/s/406666/ -- License: Creative Commons 0
+04_decor_a/DA-32_scratching_sfx_mp3_655451.mp3 | Scratching sfx.mp3 by Rinus_Marais -- https://freesound.org/s/655451/ -- License: Creative Commons 0
+04_decor_a/DA-33_scratching_sfx_wav_655450.mp3 | Scratching sfx.wav by Rinus_Marais -- https://freesound.org/s/655450/ -- License: Creative Commons 0
+04_decor_a/DA-34_dog_climbing_clawing_up_a_tree_827322.mp3 | Dog Climbing Clawing Up a Tree by qubodup -- https://freesound.org/s/827322/ -- License: Creative Commons 0
+04_decor_a/DA-35_banging_on_a_door_mp3_412857.mp3 | Banging on a door.MP3 by SoundsForHim -- https://freesound.org/s/412857/ -- License: Creative Commons 0
+04_decor_a/DA-36_banging_on_door_and_screaming_mp3_652435.mp3 | Banging On Door And Screaming-.mp3 by 1Josh173 -- https://freesound.org/s/652435/ -- License: Creative Commons 0
+04_decor_a/DA-37_mud_squelch_footsteps_wav_221762.mp3 | Mud Squelch Footsteps.wav by Motion_S -- https://freesound.org/s/221762/ -- License: Attribution 4.0
+04_decor_a/DA-38_gelatinous_cube_approach_837146.mp3 | Gelatinous Cube Approach by e_r_r_1012 -- https://freesound.org/s/837146/ -- License: Creative Commons 0
+04_decor_a/DA-39_bone_crunch_crack_1_mixed_369600.mp3 | Bone Crunch/Crack 1 (Mixed) by EvanBoyerman -- https://freesound.org/s/369600/ -- License: Attribution 3.0
+04_decor_a/DA-40_bone_crunch_crack_3_mixed_369602.mp3 | Bone Crunch/Crack 3 (Mixed) by EvanBoyerman -- https://freesound.org/s/369602/ -- License: Attribution 3.0
+04_decor_a/DA-41_chattering_teeth_winding_up_383184.mp3 | chattering teeth - winding up by ChrisReierson -- https://freesound.org/s/383184/ -- License: Attribution 4.0
+04_decor_a/DA-42_chattering_teeth_medium_speed_383181.mp3 | chattering teeth - medium speed by ChrisReierson -- https://freesound.org/s/383181/ -- License: Attribution 4.0
+04_decor_a/DA-43_metal_heavy_punch_with_crunch_and_gl_752072.mp3 | Metal_heavy_punch_with_crunch_and_glass_debris_sounds_08242024 by Artninja -- https://freesound.org/s/752072/ -- License: Attribution 4.0
+04_decor_a/DA-44_bell_with_crows_474266.mp3 | Bell with Crows by MKzing -- https://freesound.org/s/474266/ -- License: Creative Commons 0
+05_decor_b/DB-01_ghostly_exhalation_wav_204074.mp3 | Ghostly Exhalation.wav by l_forbes -- https://freesound.org/s/204074/ -- License: Attribution 3.0
+05_decor_b/DB-02_monster_slow_exhail_wav_424480.mp3 | Monster Slow exhail.wav by cylon8472 -- https://freesound.org/s/424480/ -- License: Attribution 4.0
+05_decor_b/DB-03_breath_01_wav_368615.mp3 | breath_01.wav by Nightflame -- https://freesound.org/s/368615/ -- License: Creative Commons 0
+05_decor_b/DB-04_ns_footstepswood_wav_71925.mp3 | ns_footstepsWood.wav by cmusounddesign -- https://freesound.org/s/71925/ -- License: Attribution 4.0
+05_decor_b/DB-05_footsteps_in_hallway_wav_382707.mp3 | Footsteps in Hallway.wav by hmoosher -- https://freesound.org/s/382707/ -- License: Creative Commons 0
+05_decor_b/DB-06_busy_wav_32154.mp3 | busy.wav by gadzooks -- https://freesound.org/s/32154/ -- License: Attribution 4.0
+05_decor_b/DB-07_sonar_ping_and_echo_883529.mp3 | Sonar Ping and Echo by Qvantor -- https://freesound.org/s/883529/ -- License: Creative Commons 0
+05_decor_b/DB-08_cough_slightly_clear_throat_433640.mp3 | Cough slightly clear throat by dersuperanton -- https://freesound.org/s/433640/ -- License: Attribution 4.0
+05_decor_b/DB-09_iphone_wea_emergency_alert_attention_532937.mp3 | iPhone WEA (Emergency Alert) Attention Sound by HVR_EAS -- https://freesound.org/s/532937/ -- License: Attribution 3.0
+05_decor_b/DB-10_heavy_breathing_wav_235519.mp3 | Heavy Breathing.wav by ceberation -- https://freesound.org/s/235519/ -- License: Attribution 3.0
+05_decor_b/DB-11_heavy_breathing_1_wav_386573.mp3 | heavy_breathing_1.wav by ShaneF91 -- https://freesound.org/s/386573/ -- License: Creative Commons 0
+05_decor_b/DB-12_sigh_male_336539.mp3 | Sigh, male by giddster -- https://freesound.org/s/336539/ -- License: Creative Commons 0
+05_decor_b/DB-13_hmnbrth_blue_snowball_microphone_cu_808285.mp3 | HMNBrth-Blue Snowball Microphone, CU_Gasp, Long_Nicholas Judy_TDC by designerschoice -- https://freesound.org/s/808285/ -- License: Attribution 4.0
+05_decor_b/DB-14_creepy_laughing_464245.mp3 | Creepy Laughing by SnowblindSoundDepot -- https://freesound.org/s/464245/ -- License: Attribution 3.0
+05_decor_b/DB-15_creepy_laugh_487405.mp3 | Creepy Laugh by Ultima_cj0628 -- https://freesound.org/s/487405/ -- License: Creative Commons 0
+05_decor_b/DB-16_01_child_crying_emotional_sobs_01_879847.mp3 | 01. Child Crying – Emotional Sobs 01 by LUISCAVAR -- https://freesound.org/s/879847/ -- License: Attribution 4.0
+05_decor_b/DB-17_heartbeat_fast_254366.mp3 | Heartbeat Fast by Poyekhali -- https://freesound.org/s/254366/ -- License: Attribution 3.0
+05_decor_b/DB-18_dial_tone_158427.mp3 | Dial Tone by ramicio -- https://freesound.org/s/158427/ -- License: Creative Commons 0
+05_decor_b/DB-19_1970_telephone_ring_1_nl_wav_653661.mp3 | 1970 telephone ring 1 NL.wav by klankbeeld -- https://freesound.org/s/653661/ -- License: Attribution 4.0
+05_decor_b/DB-20_westminster_doorbell_chime_879803.mp3 | Westminster Doorbell Chime by Qvantor -- https://freesound.org/s/879803/ -- License: Creative Commons 0
+05_decor_b/DB-21_doorbell_ding_dong_879802.mp3 | Doorbell Ding Dong by Qvantor -- https://freesound.org/s/879802/ -- License: Creative Commons 0
+05_decor_b/DB-22_telefonillo_beep_door_phone_wav_582031.mp3 | TELEFONILLO BEEP DOOR PHONE.wav by afectos.de.sonido -- https://freesound.org/s/582031/ -- License: Creative Commons 0
+05_decor_b/DB-23_synth_beep_wav_259892.mp3 | Synth Beep.wav by heyim89yearsold -- https://freesound.org/s/259892/ -- License: Attribution 3.0
+05_decor_b/DB-24_thuir_distant_dog_bark_2025_03_14_00_792440.mp3 | Thuir Distant dog bark - 2025 03 14 00h01 - XY H2N by Sadiquecat -- https://freesound.org/s/792440/ -- License: Creative Commons 0
+05_decor_b/DB-25_owls2_wav_698684.mp3 | owls2.wav by drdock -- https://freesound.org/s/698684/ -- License: Attribution 4.0
+05_decor_b/DB-26_car_horn_honk_01_single_distant_ext_553150.mp3 | Car Horn Honk 01- Single, Distant - EXT Day Brooklyn Street corner ambience.wav by Brett+Butter -- https://freesound.org/s/553150/ -- License: Creative Commons 0
+05_decor_b/DB-27_school_bell_wav_378394.mp3 | School bell.wav by deleted_user_7020630 -- https://freesound.org/s/378394/ -- License: Creative Commons 0
+05_decor_b/DB-28_real_choking_cough_wav_252242.mp3 | real choking cough.wav by Reitanna -- https://freesound.org/s/252242/ -- License: Creative Commons 0
+05_decor_b/DB-29_choking_wav_146941.mp3 | Choking.wav by MBaer_Studios -- https://freesound.org/s/146941/ -- License: Attribution 3.0
+05_decor_b/DB-30_horror_scream_1_837801.mp3 | Horror Scream 1 by Bikkit99 -- https://freesound.org/s/837801/ -- License: Attribution 4.0
+05_decor_b/DB-31_horror_scream_2_837802.mp3 | Horror Scream 2 by Bikkit99 -- https://freesound.org/s/837802/ -- License: Attribution 4.0
+05_decor_b/DB-32_screaming_woman_horroriii_mp3_220301.mp3 | screaming_woman_horrorIII.mp3 by GabrielaUPF -- https://freesound.org/s/220301/ -- License: Attribution 3.0
+05_decor_b/DB-33_scream_female_muffled_844113.mp3 | scream_female_muffled by perspektywa_tn -- https://freesound.org/s/844113/ -- License: Creative Commons 0
+05_decor_b/DB-34_fear_wav_33504.mp3 | fear.wav by CosmicD -- https://freesound.org/s/33504/ -- License: Attribution 4.0
+05_decor_b/DB-35_behind_you_whisper_223412.mp3 | "Behind you" whisper by pjhodson -- https://freesound.org/s/223412/ -- License: Creative Commons 0
+05_decor_b/DB-36_haunting_piano_stinger_dark_cinemati_883187.mp3 | Haunting Piano Stinger - Dark Cinematic Horror Logo by TommasoMotteran -- https://freesound.org/s/883187/ -- License: Attribution 4.0
+05_decor_b/DB-37_ascend_with_us_creepy_whisper_171102.mp3 | "Ascend With Us" creepy whisper by BFMGames -- https://freesound.org/s/171102/ -- License: Creative Commons 0
+05_decor_b/DB-38_creepy_whispering_234044.mp3 | Creepy Whispering by RaspberryTickle -- https://freesound.org/s/234044/ -- License: Creative Commons 0
+05_decor_b/DB-39_evil_laugh_2_204703.mp3 | Evil Laugh 2 by Nanakisan -- https://freesound.org/s/204703/ -- License: Attribution 4.0
+05_decor_b/DB-40_evil_laugh_3_204702.mp3 | Evil Laugh 3 by Nanakisan -- https://freesound.org/s/204702/ -- License: Attribution 4.0
+05_decor_b/DB-41_fear_crying_2_mp3_569077.mp3 | fear crying 2.mp3 by aebttny -- https://freesound.org/s/569077/ -- License: Creative Commons 0
+05_decor_b/DB-42_zisa_cry_scream_sad_weep_hysteric_7_520285.mp3 | Zisa, Cry, Scream, Sad, Weep, Hysteric_7.wav by hisoul -- https://freesound.org/s/520285/ -- License: Creative Commons 0
+05_decor_b/DB-43_pain_groan_man_1_768184.mp3 | Pain groan - man 1 by Valerie-Vivegnis -- https://freesound.org/s/768184/ -- License: Attribution 4.0
+05_decor_b/DB-44_pain_groan_man_768185.mp3 | Pain groan- man by Valerie-Vivegnis -- https://freesound.org/s/768185/ -- License: Attribution 4.0
+05_decor_b/DB-45_gargling_004_wav_650919.mp3 | Gargling 004.wav by frenkfurth -- https://freesound.org/s/650919/ -- License: Creative Commons 0
+05_decor_b/DB-46_gargling_002_wav_650913.mp3 | Gargling 002.wav by frenkfurth -- https://freesound.org/s/650913/ -- License: Creative Commons 0
+05_decor_b/DB-47_heavy_breathing_female_844097.mp3 | heavy_breathing_female by perspektywa_tn -- https://freesound.org/s/844097/ -- License: Creative Commons 0
+05_decor_b/DB-48_breath_234335.mp3 | Breath by mcroce -- https://freesound.org/s/234335/ -- License: Creative Commons 0

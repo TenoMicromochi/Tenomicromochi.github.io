@@ -1,0 +1,72 @@
+* { box-sizing: border-box; }
+/* 左の欄（#panel）があるときだけ作業台の見た目。サイト版（欄なし）は css/site.css とサイトの theme.css に任せる */
+html:has(#panel), body:has(#panel) { margin: 0; background: #000; color: #e8e8e8; }
+body:has(#panel) {
+  font: 14px/1.4 system-ui, "Segoe UI", sans-serif;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+#panel {
+  width: 280px;
+  flex: none;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 8px 10px 24px;
+  border-right: 1px solid #555;
+}
+#status {
+  position: sticky;
+  top: -8px;
+  margin: 0 0 8px;
+  padding: 4px 6px;
+  background: #222;
+  border: 1px solid #777;
+  min-height: 1.9em;
+}
+#stage {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+}
+#screen {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  background: #000;
+  margin: auto;
+}
+fieldset[hidden] { display: none; }
+fieldset { margin: 0 0 10px; padding: 6px 8px 8px; border: 1px solid #666; min-width: 0; } /* 既定の min-width: min-content だと、中の広い見本で枠ごと広がる */
+legend { padding: 0 4px; font-weight: bold; }
+.row { display: flex; align-items: center; gap: 6px; margin: 4px 0; flex-wrap: wrap; }
+.row > label { flex: 0 0 100%; }
+.row.inline > label { flex: 1 1 auto; }
+input[type=range] { flex: 1 1 90px; min-width: 0; }
+input[type=number] { width: 72px; }
+select { flex: 1 1 0; min-width: 0; }
+select, input[type=number], button {
+  font: inherit; color: #fff; background: #1c1c1c; border: 1px solid #999; padding: 3px 4px;
+}
+button { cursor: pointer; padding: 3px 8px; }
+button:hover { background: #333; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.keys button { padding: 6px 0; }
+.btns { display: flex; flex-wrap: wrap; gap: 6px; }
+:focus-visible { outline: 3px solid #ffd000; outline-offset: 1px; }
+@media (max-width: 700px) {
+  body:has(#panel) { display: block; height: auto; overflow: visible; }
+  #panel { width: auto; height: auto; overflow: visible; border-right: 0; border-bottom: 1px solid #555; }
+  #stage { display: block; overflow-x: auto; overflow-y: hidden; }
+  #screen { margin: 0 auto; }
+}
+
+.row.glyph { gap: 4px; }
+.row.glyph > span { width: 1.5em; }
+.row.glyph > label { flex: 0 0 auto; }
+.row.glyph input { width: 4em; }
+.preview-wrap { overflow-x: auto; margin-top: 6px; }
+.preview-wrap canvas { display: block; image-rendering: pixelated; }

@@ -23,6 +23,7 @@ const SODENMIR_GROUPS = [
         items: [
             { label: "FLAKALT", dir: "/contents/FLAKALT/", path: "/contents/FLAKALT/index.html", icon: "/images/icons/flight.png" },
             { label: "LOGICALT", dir: "/contents/LOGICALT/", path: "/contents/LOGICALT/index.html", icon: "/images/icons/logic.png" },
+            { label: "PAYPHONE", dir: "/contents/PAYPHONE/", path: "/contents/PAYPHONE/index.html", icon: "/images/icons/games.png" },
         ],
     },
     {

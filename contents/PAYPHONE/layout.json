@@ -1,0 +1,159 @@
+{
+  "scale": "1x",
+  "volume": 80,
+  "knobTweenMs": 20,
+  "sliders": [
+    {
+      "x": 390,
+      "y": 276
+    },
+    {
+      "x": 418,
+      "y": 276
+    },
+    {
+      "x": 446,
+      "y": 276
+    },
+    {
+      "x": 474,
+      "y": 276
+    }
+  ],
+  "hook": {
+    "x": 129,
+    "y": 91
+  },
+  "receiver": {
+    "offsetX": 8,
+    "offsetY": -30,
+    "anchorX": 28,
+    "anchorY": 228,
+    "snap": 12
+  },
+  "lift": {
+    "hookPx": 20,
+    "receiverPx": 30,
+    "ms": 65
+  },
+  "cord": {
+    "socketX": 218,
+    "socketY": 86,
+    "socketAngle": 90,
+    "receiverAngle": 90,
+    "segments": 23,
+    "length": 533,
+    "gravity": 2090,
+    "stiffness": 0,
+    "endStiffness": 0,
+    "damping": 0.22,
+    "iterations": 5
+  },
+  "layer": {
+    "receiverFront": true,
+    "cord": "behindHook"
+  },
+  "card": {
+    "slotX": 318,
+    "slotY": 249,
+    "ejectX": 318,
+    "ejectY": 286,
+    "tilt": 83,
+    "focal": 420,
+    "approach": 70,
+    "dragRatio": 0.8,
+    "catchDepth": 35,
+    "feedSpeed": 190,
+    "removeAt": 45
+  },
+  "flicker": {
+    "enabled": true,
+    "amount": 0.1,
+    "ms": 74
+  },
+  "seed": {
+    "delay": 1
+  },
+  "text": {
+    "waitingX": 256,
+    "waitingY": 39,
+    "digitX": 258,
+    "digitY": 45,
+    "spacing": 1,
+    "maxDigits": 14
+  },
+  "glow": {
+    "enabled": true,
+    "blur": 6,
+    "intensity": 0.7,
+    "threshold": 0.19,
+    "reach": 14,
+    "res": "4",
+    "temp": 3600
+  },
+  "dark": {
+    "amount": 0.55,
+    "feather": 4.5
+  },
+  "quant": {
+    "enabled": true,
+    "metric": "redmean",
+    "dither": "bayer2",
+    "ditherStrength": 0.2
+  },
+  "callFx": {
+    "fadeMs": 1800,
+    "pauseMs": 400,
+    "lightMs": 1200,
+    "peak": 2.5,
+    "radiusX": 248,
+    "radiusY": 178,
+    "centerX": 360,
+    "centerY": 256,
+    "endDelayMs": 3000,
+    "endMargin": 8,
+    "color": "seed",
+    "breath": 1,
+    "levelRef": 0.5,
+    "levelAttackMs": 15,
+    "levelReleaseMs": 200,
+    "busyPeak": 1.125,
+    "glitchVisual": true,
+    "glitchVisualMs": 80
+  },
+  "callSound": {
+    "volume": 100,
+    "base": 100,
+    "layerA": 80,
+    "layerB": 80,
+    "decoA": 90,
+    "decoB": 90,
+    "layerChance": 0.7,
+    "decoMinS": 5,
+    "decoMaxS": 30
+  },
+  "callOutcome": {
+    "connectChance": 0.85,
+    "dropMinS": 5,
+    "dropMaxS": 120,
+    "announceVolume": 100,
+    "busyVolume": 70,
+    "glitchVolume": 90,
+    "force": "seed"
+  },
+  "sounds": {
+    "dialDown": "click-01",
+    "dialUp": "none",
+    "knobStep": "click-03",
+    "sliderStep": "click-02",
+    "lampToggle": "click-01",
+    "hookUp": "hookswitch_up",
+    "hookDown": "hookswitch_down",
+    "cardInsert": "card-01",
+    "cardEject": "card-02",
+    "cardBeep": "beep-01",
+    "buttonDown": "click-04",
+    "buttonUp": "none",
+    "ring": "call"
+  }
+}
