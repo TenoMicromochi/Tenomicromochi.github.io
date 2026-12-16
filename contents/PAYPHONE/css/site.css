@@ -1,5 +1,5 @@
 /* サイト版（SODENMIR）だけの見た目。左の欄は無く、上部ナビ（menu.js）の下に絵とボタンの行を置く */
-html, body { height: 100%; }
+html, body { height: 100%; background: #000; } /* ページの背景は黒（2026-12-17 Kaname） */
 body {
   display: flex;
   flex-direction: column;
@@ -14,7 +14,7 @@ body {
   overflow: auto;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  background: #000;
 }
 #screen { margin: auto auto 0; flex: none; }
 /* 入りきらない倍率では #stage の中で横にスクロールする。ボタンの行は見えている幅の中央に留める */
@@ -30,10 +30,10 @@ body {
   justify-content: center;
   gap: 8px;
 }
-#scale-bar .btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
-#scale-bar .btn[aria-pressed="false"] { background: transparent; color: var(--accent); }
-#scale-bar .btn[aria-pressed="false"]:hover { background: var(--hover); }
-#scale-bar .btn[aria-pressed="true"]:hover { background: var(--accent2); }
+/* ボタンは /images/buttons/ の画像そのまま（枠・背景なし、等倍・補間なし） */
+#scale-bar .scale-btn { display: block; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; line-height: 0; }
+#scale-bar .scale-btn img { display: block; image-rendering: pixelated; }
+#scale-bar .scale-btn:focus-visible { outline: 2px solid #ffd000; outline-offset: 2px; }
 /* 全画面：背景は黒、ボタンの行は隠す。絵は上下左右の中央 */
 #stage:fullscreen { background: #000; overflow: hidden; }
 #stage:fullscreen #screen { margin: auto; }
