@@ -95,7 +95,8 @@ export class CardState {
   dragTo(y, p) {
     if (!this.drag) return;
     const d = this.drag.d + (this.drag.y - y) * p.dragRatio;
-    this.d = Math.max(-p.approach, Math.min(CARD_H, d));
+    const max = this.slot === 'eject' ? EJECT_REST : CARD_H; // 排出口のカードは止まった深さより奥へ押せない（押し込むと見えなくなって詰む）
+    this.d = Math.max(-p.approach, Math.min(max, d));
   }
   // 戻り値：鳴らすイベントの配列
   release(p) {

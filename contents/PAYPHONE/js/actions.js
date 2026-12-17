@@ -170,9 +170,9 @@ export function liftOrHang() {
 // ---------- 受話器 ----------
 export function playAll(events) { events.forEach((ev) => player.playEvent(ev)); }
 // 受話器はクリックで取る／掛けるを切り替えるだけ（Y 方向の動きのみ。ドラッグはしない）
-// 呼び出し中でないときに取った受話器は、AUTO_HANG_MS 後にひとりでに下がる（2026-12-17 Kaname）。
-// 上げたまま call を押して呼び出しと受話器がずれるのを防ぐ。ひとりでに下がるときはカードを出さない
-export const AUTO_HANG_MS = 500;
+// 呼び出し中でないときに取った受話器は、AUTO_HANG_MS 後にひとりでに下がる（2026-12-17 Kaname、0.5 秒→0.25 秒）。
+// 上げたまま call を押して呼び出しと受話器がずれるのを防ぐ。ひとりでに下がるときも、カードが入っていれば掛け終わりで出す（2026-12-17 Kaname）
+export const AUTO_HANG_MS = 250;
 export function toggleReceiver({ auto = false } = {}) {
   if (receiver.hung) {
     state.autoHangMs = state.call === 'ringing' ? null : AUTO_HANG_MS;
@@ -180,7 +180,7 @@ export function toggleReceiver({ auto = false } = {}) {
   } else {
     state.autoHangMs = null;
     receiver.hang(layout); say(auto ? 'Receiver: put back' : 'Receiver: hanging up'); callInput('hang');
-    if (!auto && card.mode === 'in') state.ejectOnHang = true; // 掛け終わったらカードを出す
+    if (card.mode === 'in') state.ejectOnHang = true; // 掛け終わったらカードを出す
   }
   flags.dirty = true;
 }
