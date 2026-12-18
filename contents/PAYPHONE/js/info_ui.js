@@ -1,7 +1,7 @@
 // Info（使い方とライセンス）の画面：読み込み・開閉・ページ送り・網と文字の描画。純ロジックは info.js。
 import { INFO, buildPages, openInfo, closeInfo, finishInfo, stepInfo, gotoPage, bandVisible, bandLabel, bandLayout, bandHit, triPixels } from './info.js';
 import { threshold } from './call_screen.js';
-import { W, H, vctx, layout, state, flags, say, player, syncControls } from './context.js';
+import { W, H, vctx, layout, state, flags, say, player, syncControls, inCallNow } from './context.js';
 import { pickTextCanvas } from './picker.js';
 
 const S = 10;
@@ -28,6 +28,7 @@ function redraw() {
 
 export function openInfoPage(page = 0) {
   if (!state.info.pages.length) return;
+  if (state.pick.open || state.incoming || inCallNow()) return; // カード一覧が開いている間・着信や通話の間は開かない
   openInfo(state.info, page);
   say('Info: open');
   redraw(); syncControls();
@@ -70,11 +71,13 @@ export function infoPointerMove(px, py) {
   canvasCursor(bandVisible(state.info) && bandHit(px, py, bandRects()) ? 'pointer' : 'default');
 }
 window.addEventListener('keydown', (e) => {
-  if (!state.info.open) return;
-  if (e.key === 'ArrowLeft') infoMove(-1);
-  else if (e.key === 'ArrowRight') infoMove(1);
-  else if (e.key === 'Escape') closeInfoPage();
+  if (!flags.ready || !state.info.open || !bandVisible(state.info)) return; // 暗転中は効かない（クリックと同じ）
+  let acted;
+  if (e.key === 'ArrowLeft') acted = infoMove(-1);
+  else if (e.key === 'ArrowRight') acted = infoMove(1);
+  else if (e.key === 'Escape') { closeInfoPage(); acted = true; }
   else return;
+  if (acted) player.playEvent('buttonDown'); // 先頭・末尾で動かないときは鳴らさない（クリックでは矢印が出ないのと揃える）
   e.preventDefault();
 });
 

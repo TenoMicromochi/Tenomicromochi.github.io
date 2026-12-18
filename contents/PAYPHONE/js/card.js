@@ -2,6 +2,7 @@
 export const CARD_W = 88;
 export const CARD_H = 140;
 export const EJECT_REST = 40; // 排出口から出たカードが止まる深さ
+export const CATCH_OVER = 30; // 差し込む前のカードを手で押し込める、catchDepth より奥の分
 const DEG = Math.PI / 180;
 
 // 上端からの距離 s の行が、差込口から離れている距離 t = s - d のときの {z, v, k}
@@ -84,18 +85,20 @@ export const inSlot = (x, y, p) => Math.abs(x - p.slotX) <= 48 && Math.abs(y - p
 // 状態：away（無い）→ free（出ている。ドラッグできる）→ feeding（送り込み）→ in（入っている）→ ejecting（送り出し）→ free
 // slot：take で insert（挿入口）、取り出しで eject（排出口）。排出口から出たカードは引き出せるが、差し込みはしない
 export class CardState {
-  constructor() { this.mode = 'away'; this.d = 0; this.drag = null; this.slot = 'insert'; }
+  constructor() { this.mode = 'away'; this.d = 0; this.drag = null; this.slot = 'insert'; this.raw = 0; }
   get visible() { return this.mode === 'free' || this.mode === 'feeding' || this.mode === 'ejecting'; }
   get busy() { return this.mode === 'feeding' || this.mode === 'ejecting'; }
 
   take(p) { if (this.mode !== 'away') return false; this.mode = 'free'; this.slot = 'insert'; this.d = -p.approach; return true; }
-  putAway() { if (this.mode !== 'free') return false; this.mode = 'away'; this.drag = null; return true; }
+  putAway() { if (this.mode !== 'free') return false; this.mode = 'away'; this.slot = 'insert'; this.drag = null; return true; }
 
-  startDrag(y) { if (this.mode !== 'free') return false; this.drag = { y, d: this.d }; return true; }
+  startDrag(y) { if (this.mode !== 'free') return false; this.drag = { y, d: this.d }; this.raw = this.d; return true; }
   dragTo(y, p) {
     if (!this.drag) return;
     const d = this.drag.d + (this.drag.y - y) * p.dragRatio;
-    const max = this.slot === 'eject' ? EJECT_REST : CARD_H; // 排出口のカードは止まった深さより奥へ押せない（押し込むと見えなくなって詰む）
+    // 排出口のカードは止まった深さより奥へ押せない（押し込むと見えなくなって詰む）。差し込む前のカードは catchDepth + 30 まで（完全に隠れるまで押せない）
+    const max = this.slot === 'eject' ? EJECT_REST : Math.min(CARD_H, p.catchDepth + CATCH_OVER);
+    this.raw = d; // 頭打ち前の値（差し込む前のカードを手前に引いてしまうとき用）
     this.d = Math.max(-p.approach, Math.min(max, d));
   }
   // 戻り値：鳴らすイベントの配列
@@ -105,10 +108,15 @@ export class CardState {
     if (this.mode === 'free' && this.slot === 'insert' && this.d >= p.catchDepth) { this.mode = 'feeding'; return ['cardInsert']; }
     return [];
   }
-  // ドラッグで動かすたびに呼ぶ。排出口のカードが口から removeAt px 手前（d <= -removeAt）まで来たら、
+  // ドラッグで動かすたびに呼ぶ（差し込む前のカードは pull の上のほうの分岐）。排出口のカードが口から removeAt px 手前（d <= -removeAt）まで来たら、
   // 抜けたとしてその場で消し、インベントリへ収納（away に戻る）。approach より先へは引けないので、そこで頭打ち
   pull(p) {
-    if (this.mode !== 'free' || this.slot !== 'eject') return [];
+    if (this.mode !== 'free') return [];
+    if (this.slot === 'insert') { // 差し込む前：手前の頭打ち（-approach）からさらに removeAt 分引いたら、その場でしまう（見た目は頭打ちのまま）
+      if (!(this.raw <= -(p.approach + p.removeAt))) return [];
+      this.mode = 'away'; this.drag = null;
+      return ['cardStore'];
+    }
     if (this.d > -Math.min(p.removeAt, p.approach)) return [];
     this.mode = 'away'; this.slot = 'insert'; this.drag = null;
     return ['cardStore'];
@@ -135,7 +143,9 @@ export class CardState {
 }
 
 // 表示窓に出す言葉。排出中〜引き抜くまで thanks、挿入済みで番号が空なら remaining、どちらでもなく番号が空なら waiting、それ以外は null（数字を出す）
-export function displayWord(c, number) {
+// incoming（着信の状態）が thanks の間も thanks
+export function displayWord(c, number, incoming = null) {
+  if (incoming && incoming.phase === 'thanks') return 'thanks';
   if (c.slot === 'eject' && (c.mode === 'ejecting' || c.mode === 'free')) return 'thanks';
   if (number) return null;
   return c.mode === 'in' ? 'remaining' : 'waiting';

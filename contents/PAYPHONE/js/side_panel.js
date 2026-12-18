@@ -7,12 +7,17 @@ export const BLINK_MS = 500; // 通話中の call のランプ：点 0.5 秒 →
 // ランプの点き方。call は番号が1字でもあれば、ほかは使えるときに点く。
 // inCall（call を押して呼び出しが始まってから、公衆電話の画面に戻るまで）は、call 以外が全部消え、call は callMs（押してからの ms）で 0.5 秒ごとに点滅（押した瞬間は点）
 export const OVERFLOW_BLINK_MS = 330; // あふれのブザー中の backspace・digit_reset：点 0.33 秒 → 消 0.33 秒
-export function lampStates({ number, knobLevels, sliderLevels, inCall = false, callMs = 0, overflow = false, overflowMs = 0 }) {
+// incoming：着信の phase（null / dialing / ringing / thanks など）。incomingMs は ringing に入ってからの時間
+// cardIn：カードが入っている（card.mode === 'in'）、hung：受話器が掛かっている
+export function lampStates({ number, knobLevels, sliderLevels, inCall = false, callMs = 0, overflow = false, overflowMs = 0, incoming = null, incomingMs = 0, cardIn = true, hung = true }) {
   const has = number.length > 0;
   const moved = knobLevels.some((v) => v !== 0) || sliderLevels.some((v) => v !== 0);
   if (inCall) return { call: Math.floor(Math.max(0, callMs) / BLINK_MS) % 2 === 0, backspace: false, digit_reset: false, switch_reset: false, info: false };
+  // 着信の間は全部消え、向こう側の番号が入り終わって鳴っている間（ringing）だけ call が 0.5 秒ごとに点滅（2026-12-18 Kaname）。incomingMs は ringing に入ってからの時間
+  if (incoming) { const ring = incoming === 'ringing'; return { call: ring && Math.floor(Math.max(0, incomingMs) / BLINK_MS) % 2 === 0, backspace: false, digit_reset: false, switch_reset: false, info: false }; }
   if (overflow) { const b = Math.floor(Math.max(0, overflowMs) / OVERFLOW_BLINK_MS) % 2 === 0; return { call: false, backspace: b, digit_reset: b, switch_reset: moved, info: true }; }
-  return { call: has, backspace: has, digit_reset: has, switch_reset: moved, info: true };
+  // 待ち受け：カードが入っていなければ番号の操作は全部消える（排出中・thanks 中）。受話器が上がっている間は call も消える（2026-12-18 BUG-01・04）
+  return { call: has && cardIn && hung, backspace: has && cardIn, digit_reset: has && cardIn, switch_reset: moved, info: true };
 }
 
 // 呼び出しの流れ：idle → ringing（呼び出し音をループ）→ connected（受話器を上げた）

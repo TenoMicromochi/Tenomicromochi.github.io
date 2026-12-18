@@ -135,8 +135,8 @@ export class CallSound {
       g.callGain.gain.value = lightVolume(phase, t, this.getLightMs()) * cfg.volume / 100;
       for (const [, , vk] of [...LOOPS, ...DECOS]) g.roles[vk].gain.value = cfg[vk] / 100;
       g.out.ann.gain.value = oc.announceVolume / 100; g.out.busy.gain.value = oc.busyVolume / 100; g.out.glitch.gain.value = oc.glitchVolume / 100;
-      this.player.gain.gain.value = this.getVolume() / 100;
     }
+    if (this.player.gain) this.player.gain.gain.value = this.getVolume() / 100; // 初回通話前でも毎コマ反映（Volume を動かしたらすぐ聞こえる）
     if (!this.slots) return;
     const live = phase === 'lightIn' || phase === 'lit';
     if (!live && phase !== 'lightOut') { this.stopAll(); return; }
@@ -158,10 +158,10 @@ export class CallSound {
         }
       }
       if (!connected && this.stage === 'normal') this.startAnnounce();
-    }
-    if (this.stage === 'gap') {
-      this.gapS -= dtMs / 1000;
-      if (this.gapS <= 0) this.startBusy();
+      if (this.stage === 'gap') { // lightOut の間はツーツーへ進まない
+        this.gapS -= dtMs / 1000;
+        if (this.gapS <= 0) this.startBusy();
+      }
     }
   }
 
@@ -179,6 +179,7 @@ export class CallSound {
   // ツーツー：ファイル全体のままループする（無音を削らない）
   startBusy() {
     const b = this.busy, g = this.graph;
+    if (b && b.status === 'loading') return; // まだ読み込み中：gap のまま、次のコマでまた試す
     this.stage = 'busy';
     if (!b || b.status !== 'ready' || !g) return;
     const src = this.player.ctx.createBufferSource();

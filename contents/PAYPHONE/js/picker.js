@@ -1,6 +1,6 @@
 // カード選択画面の UI：文字の2値化、描画、開く・閉じる・左右・選ぶ、キー操作。純ロジックは cardpick.js。
 import { CARD_KINDS, pickLabel, PICK_DIM, pickLayout, stepIndex, arrowPixels } from './cardpick.js';
-import { W, H, vctx, layout, imgs, state, view, card, flags, say, syncControls, player } from './context.js';
+import { W, H, vctx, layout, imgs, state, view, card, flags, say, syncControls, player, inCallNow } from './context.js';
 
 export const PICK = pickLayout(W, H);
 const pickText = new Map(); // 名前ごとの文字の絵（白、透明か不透明かの2値）
@@ -45,7 +45,7 @@ export function drawPicker() {
 }
 
 export function openPicker() {
-  if (card.mode !== 'away') return;
+  if (card.mode !== 'away' || state.incoming || state.info.open || inCallNow()) return; // Info が開いている間・着信や通話の間は開かない
   state.pick.open = true; flags.dirty = true;
   say(`Choose a card: ${CARD_KINDS[state.pick.index].key}`);
   syncControls();
@@ -69,7 +69,7 @@ export function pickChoose() {
 
 // 選択画面が開いているときのキー操作
 window.addEventListener('keydown', (e) => {
-  if (!state.pick.open) return;
+  if (!flags.ready || !state.pick.open) return;
   if (e.key === 'ArrowLeft') pickMove(-1);
   else if (e.key === 'ArrowRight') pickMove(1);
   else if (e.key === 'Enter') pickChoose();

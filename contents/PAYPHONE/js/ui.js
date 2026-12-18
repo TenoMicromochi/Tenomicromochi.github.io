@@ -9,7 +9,7 @@ import { applyScale, lightColor } from './render.js';
 import { openPicker, closePicker } from './picker.js';
 import { COLOR_CHOICES } from './call_screen.js';
 import { OUTCOME_FORCE } from './call_audio.js';
-import { setNumber, setSlider, setLamp, setKnobTarget, dialPress, dialRelease, buttonPress, buttonRelease, liftOrHang } from './actions.js';
+import { setNumber, setSlider, setKnobTarget, putCardAway, controlsLocked, modalOpen, dialPress, dialRelease, buttonPress, buttonRelease, liftOrHang, startIncoming } from './actions.js';
 
 const persist = () => saveLayout(layout);
 const touch = () => { flags.dirty = true; persist(); }; // 描き直して保存
@@ -83,7 +83,7 @@ const layoutNum = (parent, label, min, max, group, key) =>
   numberField(parent, label, min, max, () => layout[group][key], (v) => { layout[group][key] = v; touch(); });
 // 押している間だけ働くキーボード用ボタン（ダイヤルと右のボタン）
 function holdButton(b, press, release, isDown) {
-  const down = () => { player.resume(); press(); };
+  const down = () => { player.unlock(); press(); };
   b.addEventListener('pointerdown', down);
   b.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down(); } });
   ['pointerup', 'pointerleave', 'blur'].forEach((t) => b.addEventListener(t, () => { if (isDown()) release(); }));
@@ -161,7 +161,8 @@ function sideButtonFieldset() {
 
 function lampFieldset() {
   const fs = fieldset('Lamp');
-  checkbox(fs, 'Lamp on', () => state.lamp, (v) => { if (v !== state.lamp) setLamp(v); });
+  // 表示だけ（ランプはカードの出し入れだけで点く・消える）
+  checkbox(fs, 'Lamp on', () => state.lamp, () => {}).disabled = true;
   return fs;
 }
 
@@ -206,7 +207,7 @@ function displayTextFieldset() {
     touch(); syncControls();
   });
   const bClear = el('button', { type: 'button', text: 'Clear number' });
-  bClear.addEventListener('click', () => setNumber(''));
+  bClear.addEventListener('click', () => { if (!controlsLocked() && !modalOpen()) setNumber(''); });
   fs.append(el('div', { class: 'btns' }, bClear));
   const numLine = el('p', { class: 'note', 'aria-live': 'polite' });
   const syncNum = () => { numLine.textContent = `Number: ${state.number}` + (state.number.length > layout.text.maxDigits ? ' (glitched)' : ''); };
@@ -306,8 +307,8 @@ function callSoundFieldset() {
   soundInfo.lines = el('p', { class: 'note', style: 'white-space:pre-line' });
   soundInfo.a = el('p', { class: 'note' }); soundInfo.b = el('p', { class: 'note' });
   const bA = el('button', { type: 'button', text: 'Play deco A now' }), bB = el('button', { type: 'button', text: 'Play deco B now' });
-  bA.addEventListener('click', () => { player.resume(); if (!callSound.playDecoNow('decoA')) say('Deco A: only while the light is on'); });
-  bB.addEventListener('click', () => { player.resume(); if (!callSound.playDecoNow('decoB')) say('Deco B: only while the light is on'); });
+  bA.addEventListener('click', () => { player.unlock(); if (!callSound.playDecoNow('decoA')) say('Deco A: only while the light is on'); });
+  bB.addEventListener('click', () => { player.unlock(); if (!callSound.playDecoNow('decoB')) say('Deco B: only while the light is on'); });
   fs.append(soundInfo.lines, soundInfo.a, soundInfo.b, el('div', { class: 'btns' }, bA, bB));
   soundInfo.last = ''; updateCallSoundInfo();
   return fs;
@@ -336,8 +337,11 @@ function callOutcomeFieldset() {
   selectRow(fs, 'Outcome', OUTCOME_FORCE.map((c) => [c, c]), () => layout.callOutcome.force, (v) => { layout.callOutcome.force = v; persist(); say(`Outcome: ${v} (from the next call)`); });
   outcomeInfo.plan = el('p', { class: 'note' }); outcomeInfo.drop = el('p', { class: 'note' });
   const bDrop = el('button', { type: 'button', text: 'Drop now' });
-  bDrop.addEventListener('click', () => { player.resume(); if (!callSound.dropNow()) say('Drop now: only while a connected call is lit'); });
-  fs.append(outcomeInfo.plan, outcomeInfo.drop, el('div', { class: 'btns' }, bDrop));
+  bDrop.addEventListener('click', () => { player.unlock(); if (!callSound.dropNow()) say('Drop now: only while a connected call is lit'); });
+  // 作業台版だけ：待ち受けなら抽選を待たずに、向こう側からの着信の流れを始める
+  const bIncoming = el('button', { type: 'button', text: 'Incoming call' });
+  bIncoming.addEventListener('click', () => { player.unlock(); startIncoming(); });
+  fs.append(outcomeInfo.plan, outcomeInfo.drop, el('div', { class: 'btns' }, bDrop, bIncoming));
   outcomeInfo.last = ''; updateCallOutcomeInfo();
   return fs;
 }
@@ -346,7 +350,7 @@ function receiverFieldset() {
   const fs = fieldset('Receiver and hook');
   const bLift = el('button', { type: 'button', text: 'Lift / Hang' });
   bLift.addEventListener('click', () => {
-    player.resume();
+    player.unlock();
     liftOrHang();
   });
   fs.append(el('div', { class: 'btns' }, bLift));
@@ -368,9 +372,9 @@ function cardFieldset() {
   const bCard = el('button', { type: 'button' });
   const syncCardBtn = () => { bCard.textContent = card.mode === 'away' ? (state.pick.open ? 'Close card list' : 'Choose card') : 'Put card away'; bCard.disabled = card.mode !== 'away' && card.mode !== 'free'; };
   bCard.addEventListener('click', () => {
-    player.resume();
+    player.unlock();
     if (card.mode === 'away') { if (state.pick.open) closePicker(); else openPicker(); return; }
-    card.putAway(); say('Card: put away');
+    putCardAway(); // 出ているカードをしまい、番号・カードの種類も戻す
     flags.dirty = true; syncControls();
   });
   syncCardBtn(); controls.push(syncCardBtn);
@@ -421,7 +425,7 @@ function soundFieldset() {
     SOUND_FILES.forEach((f) => sel.append(el('option', { value: f, text: f })));
     sel.addEventListener('change', () => { layout.sounds[ev] = sel.value; persist(); say(`${ev}: ${sel.value === 'none' ? '(none)' : sel.value}`); });
     const play = el('button', { type: 'button', text: 'Play', 'aria-label': `Play ${ev}` });
-    play.addEventListener('click', () => { player.resume(); player.playFile(layout.sounds[ev]); });
+    play.addEventListener('click', () => { player.unlock(); player.playFile(layout.sounds[ev]); });
     const sync = () => { sel.value = layout.sounds[ev]; };
     sync(); controls.push(sync);
     fs.append(el('div', { class: 'row' }, el('label', { for: id, text: ev }), sel, play));

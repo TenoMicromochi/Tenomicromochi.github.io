@@ -10,7 +10,8 @@ import { flickerStep } from './post.js';
 import { H, siteMode, layout, setLayout, scene, setScene, player, setPlayer, callSound, setCallSound, imgs, state, view, card, receiver, cord, flags, say, syncControls, cardP, clock, lamps, inCallNow } from './context.js';
 import { loadAssets, buildScene, buildView, buildPaletteSet, paletteImage } from './assets.js';
 import { draw, drawFlicker, buildMask, syncCord, applyScale, endCallRect } from './render.js';
-import { cardEvents, playAll, updateSeed, toggleReceiver } from './actions.js';
+import { cardEvents, playAll, updateSeed, toggleReceiver, startIncoming, incomingCtx, tickIncoming } from './actions.js';
+import { canStart, shouldStart, stepShake } from './incoming.js';
 import { fxStep, fxActive, endCallVisible } from './call_screen.js';
 import { stepBreath } from './light_breath.js';
 import './input.js';
@@ -34,7 +35,7 @@ async function start() {
   setPlayer(new SoundPlayer(SOUND_FILES, () => layout.sounds, () => layout.volume));
   player.init();
   setCallSound(new CallSound(player, () => layout.callSound, () => layout.volume, () => layout.callFx.lightMs, () => layout.callOutcome));
-  window.addEventListener('keydown', () => player.resume());
+  window.addEventListener('keydown', () => player.unlock(), { capture: true }); // picker・info の keydown より先に（初回のキーの音を捨てない）
   await loadInfo();
   if (siteMode) initScaleBar(); else buildPanel();
   applyScale();
@@ -42,7 +43,7 @@ async function start() {
 
   syncCord();
   cord.reset();
-  let last = performance.now(), lastLampKey = '';
+  let last = performance.now(), lastLampKey = '', recvMoving = false;
   // 1コマ分の更新と描画。tests/browser_snapshot.js は manual.on にして、これを決まった時刻で直に呼ぶ
   // ?manual を付けて開くと、最初から実時間では進めない（比べるときに読み込み直後のコマが混ざらない）
   const manual = { on: new URLSearchParams(location.search).has('manual') };
@@ -70,12 +71,13 @@ async function start() {
     // 呼び出し中でないときに取った受話器は、0.5 秒でひとりでに下がる
     if (state.autoHangMs != null) {
       state.autoHangMs -= dtMs;
-      if (state.autoHangMs <= 0) { state.autoHangMs = null; if (!receiver.hung && state.call !== 'connected') toggleReceiver({ auto: true }); }
+      if (state.autoHangMs <= 0) { state.autoHangMs = null; if (!receiver.hung && state.call === 'idle') toggleReceiver({ auto: true }); }
     }
     const rs = receiver.update(layout, dtMs);
     playAll(rs.events);
     // 受話器を掛けても番号は残す（消すのは右側の Clear digits）
     if (rs.moving) flags.dirty = true;
+    recvMoving = rs.moving;
     // カードが入ったまま受話器を掛けたら、掛け終わったところで排出口から出す
     if (state.ejectOnHang && receiver.hung && !rs.moving) {
       state.ejectOnHang = false;
@@ -84,12 +86,15 @@ async function start() {
     syncCord();
     cord.advance(dtMs / 1000);
     if (cord.moving) flags.dirty = true;
+    // 向こう側からの着信：待ち受けの間だけ抽選する（?manual のときは抽選しない。Incoming call ボタンで始める）。流れが始まっていれば進める
+    if (!manual.on && !state.incoming && canStart(incomingCtx(rs.moving)) && shouldStart(dtMs, Math.random())) startIncoming(Math.random, rs.moving);
+    tickIncoming(state.incoming, dtMs, state.call === 'idle' && !fxActive(state.callFx) && receiver.hung && !rs.moving);
     scene.knobs.forEach((k, i) => {
       const before = k.knob.frame;
       const ev = k.knob.update(now);
       if (k.knob.frame !== before) flags.dirty = true;
       if (ev.length) {
-        player.playEvent('knobStep');
+        if (!fxActive(state.callFx)) player.playEvent('knobStep'); // 通話画面の間は回るだけで鳴らさない
         say(`Knob ${i + 1}: ${k.knob.level}`);
         syncControls();
       }
@@ -98,6 +103,7 @@ async function start() {
     // 呼び出しが始まってからの時間（call のランプの点滅）。点き方が変わったら描き直す
     if (inCallNow()) state.callMs += dtMs; else state.callMs = 0;
     if (state.overflow) state.overflowMs += dtMs; else state.overflowMs = 0;
+    state.sliderShake.forEach((sh, i) => { if (sh) { state.sliderShake[i] = stepShake(sh, dtMs); flags.dirty = true; } });
     const lampKey = Object.values(lamps()).join();
     if (lampKey !== lastLampKey) { lastLampKey = lampKey; flags.dirty = true; syncControls(); }
     tickInfo(dtMs);
@@ -111,7 +117,8 @@ async function start() {
   const loop = (now) => { if (!manual.on) tick(now); requestAnimationFrame(loop); };
   draw();
   requestAnimationFrame(loop);
-  window.payphone = { tick, setClock: (iso) => clock.set(iso), setLevelOverride: (v) => { state.breath.override = v === null || v === undefined ? null : Math.max(0, Math.min(1, Number(v))); }, manual, endCallRect, openInfo: openInfoPage, closeInfo: closeInfoPage, finishInfo: finishInfoNow, callSound, card, state, scene, player, receiver, cord, view, get layout() { return layout; } };
+  window.payphone = { tick, incoming: () => startIncoming(Math.random, recvMoving), setClock: (iso) => clock.set(iso), setLevelOverride: (v) => { state.breath.override = v === null || v === undefined ? null : Math.max(0, Math.min(1, Number(v))); }, manual, endCallRect, openInfo: openInfoPage, closeInfo: closeInfoPage, finishInfo: finishInfoNow, callSound, card, state, scene, player, receiver, cord, view, get layout() { return layout; } };
+  flags.ready = true;
   say('Ready');
 }
 start().catch((e) => { say('Error: ' + e.message); console.error(e); });

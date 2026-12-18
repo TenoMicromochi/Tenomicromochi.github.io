@@ -32,6 +32,8 @@ body:has(#panel) {
   place-items: center;
 }
 #screen {
+  user-select: none;
+  -webkit-user-select: none;
   display: block;
   image-rendering: pixelated;
   image-rendering: crisp-edges;

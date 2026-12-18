@@ -86,10 +86,9 @@ export class Receiver {
     return true;
   }
 
-  // 掛けた位置から上げた位置に置き、戻す動きを始める。
+  // 今の高さから戻す動きを始める（rp は書き換えない。上がり切る前に掛けても跳ね上がらない）。
   hang(l) {
     this.hung = true;
-    this.rp = 1;
     this.target = 0;
   }
 

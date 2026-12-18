@@ -1,6 +1,7 @@
 // 描画：本体と部品を base に描く → 光と暗さ → パレットへ寄せて表示。発光マスク、コードの両端、倍率、window.paletteCheck。
 import { frameRect } from './knob.js';
 import { yFromLevel } from './slider.js';
+import { shakeOffset } from './incoming.js';
 import { quantize } from './quantize.js';
 import { lightingParts, combineLighting, blurPlane } from './post.js';
 import { cordPixelsAlong, bayer2Mix } from './cord.js';
@@ -180,7 +181,7 @@ function drawScene() {
     const set = imgs.dial[c.key];
     ctx.drawImage(state.dialPushed === i ? set.push : set.def, c.x, c.y);
   });
-  layout.sliders.forEach((s, i) => ctx.drawImage(imgs.slide[i], s.x, yFromLevel(s.y, state.sliderLevels[i])));
+  layout.sliders.forEach((s, i) => ctx.drawImage(imgs.slide[i], s.x, yFromLevel(s.y, state.sliderLevels[i]) + shakeOffset(state.sliderShake[i])));
   drawDisplayText();
   if (card.visible) drawCard();
   for (const part of drawOrder(layout.layer)) {
@@ -201,7 +202,7 @@ function drawScene() {
 // 表示窓の文字（言葉は Waiting / Remaining / Thanks を同じ位置に。言葉でなければ数字）
 function drawDisplayText() {
   const t = layout.text;
-  const word = displayWord(card, state.number);
+  const word = displayWord(card, state.number, state.incoming);
   if (word) { ctx.drawImage(imgs[word], t.waitingX, t.waitingY); return; }
   // max 字を超えたらバグ表示（バグ文字が digit.png に無ければ、右の max 字を普通に出す）
   const bug = bugIndices(state.number, t.maxDigits, view.bugGlyphs.length);
