@@ -1,0 +1,20 @@
+{
+  "_note": "THOUGHTS 一覧のマスターデータ。追加するときは data/ に .txt を置いて entries[] に1件足すだけでよい。color は #RGB の3桁（各16階調）でテーマカラーを指定する。新しいものほど上に置く。",
+  "categories": [
+    {
+      "key": "thoughts",
+      "ja": "考えごと",
+      "en": "THOUGHTS"
+    }
+  ],
+  "entries": [
+    {
+      "id": "leveling_stay",
+      "category": "thoughts",
+      "color": "#69c",
+      "titleJa": "レベル上げは心地の良い執行猶予(なのかも)",
+      "titleEn": "Leveling Up Is a Cozy Stay of Execution (Maybe)",
+      "file": "data/leveling_stay.txt"
+    }
+  ]
+}
