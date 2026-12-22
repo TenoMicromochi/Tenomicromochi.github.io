@@ -951,9 +951,10 @@
 
             pages.forEach((item, k) => {
                 const delay = Math.min(160, k * 14);
-                const card = document.createElement('article');
+                const card = document.createElement('a');
                 card.className = 'desc-card guide-grid-card';
                 card.setAttribute('data-card', item.category);
+                card.href = item.href;
                 card.style.setProperty('--splat-delay', `${delay}ms`);
 
                 const inner = document.createElement('div');
@@ -1001,29 +1002,30 @@
                 body.appendChild(lead);
                 body.appendChild(text);
 
-                const actions = document.createElement('div');
-                actions.className = 'desc-actions';
+                const hint = document.createElement('span');
+                hint.className = 'guide-card-hint';
+                hint.setAttribute('aria-hidden', 'true');
+                hint.textContent = '→';
 
-                const openBtn = document.createElement('a');
-                openBtn.className = 'desc-open-btn';
-                openBtn.href = item.href;
+                const openBar = document.createElement('div');
+                openBar.className = 'guide-open-bar';
+                openBar.setAttribute('aria-hidden', 'true');
 
                 const label = document.createElement('span');
                 label.textContent = 'このページを開く';
 
                 const arrow = document.createElement('span');
                 arrow.className = 'desc-open-arrow';
-                arrow.setAttribute('aria-hidden', 'true');
                 arrow.textContent = '→';
 
-                openBtn.appendChild(label);
-                openBtn.appendChild(arrow);
-                actions.appendChild(openBtn);
+                openBar.appendChild(label);
+                openBar.appendChild(arrow);
 
                 inner.appendChild(header);
                 inner.appendChild(body);
-                inner.appendChild(actions);
                 card.appendChild(inner);
+                card.appendChild(hint);
+                card.appendChild(openBar);
                 guidesView.appendChild(card);
             });
 
