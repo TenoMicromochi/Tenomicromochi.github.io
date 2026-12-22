@@ -1,5 +1,9 @@
 const UPDATE_LOGS = [
     {
+        date: "2026/12/23",
+        text: "変更//Updated: HOME"
+    },
+    {
         date: "2026/12/21",
         text: "追加//Added: THOUGHTS"
     },
