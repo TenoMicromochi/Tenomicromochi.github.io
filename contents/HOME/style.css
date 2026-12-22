@@ -1,176 +1,849 @@
+:root {
+    /* カテゴリー別アクセント色（cards/*.png 準拠） */
+    --cat-profiles-main: #44aaaa;
+    --cat-profiles-dark: #246b6b;
 
-/* リニューアルに伴い、このページはドット絵フォント（--font-body = マルミーニャ）に統一 */
+    --cat-tools-main: #444499;
+    --cat-tools-dark: #2b2b6b;
+
+    --cat-games-main: #b84242;
+    --cat-games-dark: #7a2626;
+
+    --cat-sandbox-main: #c9833a;
+    --cat-sandbox-dark: #87521c;
+
+    --cat-works-main: #5ea048;
+    --cat-works-dark: #3a6b2a;
+
+    --cat-others-main: #7b8ba3;
+    --cat-others-dark: #4d5a6e;
+}
+
+html {
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+}
+
 body {
-    font-family: var(--font-body);
-}
-@font-face {
-    font-family: 'TenoText 3x6';
-    src: url('/fonts/TenoText 3x6.ttf') format('truetype');
+    background: #eef5f9;
+    -webkit-font-smoothing: none;
+    overflow-x: clip;
 }
 
-/* ── 左下隅のての絵＋時計 ── */
-.tenokun-mascot {
+/* ── 背景 ── */
+#home-bg {
     position: fixed;
-    left: 12px;
-    bottom: 12px;
-    z-index: 500;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(165deg, #f6fafc 0%, #edf4f8 52%, #e4eef5 100%);
+}
+
+.home-bg-hall {
+    position: absolute;
+    inset: 0;
+    opacity: 1;
+    background-image:
+        linear-gradient(180deg, rgba(246, 250, 252, 0.70) 0%, rgba(228, 238, 245, 0.76) 100%),
+        url('/images/background/home_bg_hall.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+.home-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(85, 119, 153, 0.12) 1px, transparent 1px);
+    background-size: 16px 16px;
+}
+
+/* カテゴリー別共通トークン */
+[data-card="profiles"] { --card-accent: var(--cat-profiles-main); --card-dark: var(--cat-profiles-dark); }
+[data-card="tools"]    { --card-accent: var(--cat-tools-main);    --card-dark: var(--cat-tools-dark); }
+[data-card="games"]    { --card-accent: var(--cat-games-main);    --card-dark: var(--cat-games-dark); }
+[data-card="sandbox"]  { --card-accent: var(--cat-sandbox-main);  --card-dark: var(--cat-sandbox-dark); }
+[data-card="works"]    { --card-accent: var(--cat-works-main);    --card-dark: var(--cat-works-dark); }
+[data-card="others"]   { --card-accent: var(--cat-others-main);   --card-dark: var(--cat-others-dark); }
+
+/* =========================================================================
+   固定コントロールバー（どのモードでも位置が動かない）
+   ========================================================================= */
+.selector-viewport {
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    min-height: calc(100vh - var(--sodenmir-topbar-h, 56px));
+}
+
+.top-control-bar {
+    position: sticky;
+    top: var(--sodenmir-topbar-h, 56px);
+    z-index: 30;
+    width: 100%;
+    padding: 14px 24px 12px;
+    background: linear-gradient(
+        180deg,
+        rgba(244, 249, 252, 0.94) 0%,
+        rgba(237, 244, 248, 0.84) 100%
+    );
+    backdrop-filter: blur(2px);
+    border-bottom: 1px solid rgba(153, 187, 204, 0.42);
+}
+
+.top-control-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+}
+
+/* 左ブロック：3モード切替セグメントスイッチ（1pxドット枠・フラット・ハード影） */
+.mode-switcher {
+    display: inline-flex;
+    align-items: stretch;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 2px 2px 0 rgba(102, 130, 153, 0.30);
+    flex-shrink: 0;
+}
+
+.mode-tab {
+    display: inline-flex;
+    align-items: center;
     gap: 6px;
+    min-height: 28px;
+    padding: 6px 11px;
+    border: none;
+    background: transparent;
+    color: var(--sub);
+    font-family: 'MaruMonica', var(--font-body);
+    font-size: 16px;
+    line-height: 16px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.mode-tab + .mode-tab {
+    border-left: 1px solid var(--border);
+}
+
+.mode-tab:hover {
+    background: var(--hover);
+    color: var(--text);
+}
+
+.mode-tab.is-active {
+    background: var(--text);
+    color: #ffffff;
+}
+
+.mode-tab-icon,
+.cat-tab-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* 右ブロック：カテゴリータブ */
+.cat-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.cat-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 30px;
+    padding: 6px 9px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--sub);
+    font-family: var(--font-heading);
+    font-size: 8px;
+    line-height: 8px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.cat-tab:hover {
+    background: #ffffff;
+    color: var(--text);
+    border-color: var(--sub);
+}
+
+.cat-count {
+    font-family: var(--font-heading);
+    font-size: 8px;
+    line-height: 8px;
+    letter-spacing: 0;
+    opacity: 0.72;
+}
+
+.cat-tab.is-active {
+    background: var(--text);
+    border-color: var(--text);
+    color: #ffffff;
+    box-shadow: 1px 1px 0 rgba(17, 17, 51, 0.35);
+}
+
+.cat-tab.is-active .cat-count {
+    opacity: 0.92;
+}
+
+.cat-tab[data-filter="profiles"].is-active { background: var(--cat-profiles-main); border-color: var(--cat-profiles-dark); }
+.cat-tab[data-filter="tools"].is-active    { background: var(--cat-tools-main);    border-color: var(--cat-tools-dark); }
+.cat-tab[data-filter="games"].is-active    { background: var(--cat-games-main);    border-color: var(--cat-games-dark); }
+.cat-tab[data-filter="sandbox"].is-active  { background: var(--cat-sandbox-main);  border-color: var(--cat-sandbox-dark); }
+.cat-tab[data-filter="works"].is-active    { background: var(--cat-works-main);    border-color: var(--cat-works-dark); }
+.cat-tab[data-filter="others"].is-active   { background: var(--cat-others-main);   border-color: var(--cat-others-dark); }
+
+/* =========================================================================
+   下部ワークスペース
+   ========================================================================= */
+.mode-workspace {
+    flex: 1 0 auto;
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px 24px 24px;
+    min-height: calc(100vh - var(--sodenmir-topbar-h, 56px) - 132px);
+}
+
+body[data-view-mode="ring"] .mode-workspace {
+    display: flex;
+    align-items: center;
+}
+
+/* ── メインエリア（ring時は2カラム / cards時は全幅1カラム） ── */
+.selector-main {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 680px) minmax(0, 410px);
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.selector-main[hidden],
+.guides-view[hidden] {
+    display: none;
+}
+
+body[data-view-mode="cards"] .selector-main {
+    grid-template-columns: 1fr;
+    gap: 0;
+}
+
+body[data-view-mode="cards"] .connector-lines,
+body[data-view-mode="cards"] #desc-card {
+    display: none;
+}
+
+/* =========================================================================
+   リング ＆ カード一覧 共有ステージ
+   ========================================================================= */
+.ring-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 520px;
+    overflow: hidden;
+    user-select: none;
+    touch-action: none;
+    outline: none;
+    cursor: grab;
+}
+
+.ring-stage.is-dragging {
+    cursor: grabbing;
+}
+
+body[data-view-mode="cards"] .ring-stage,
+body.is-collecting .ring-stage {
+    overflow: visible;
+}
+
+body[data-view-mode="cards"] .ring-stage {
+    user-select: auto;
+    touch-action: auto;
+    cursor: default;
+}
+
+.ring-cards-layer {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        #000 13%,
+        #000 87%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        #000 13%,
+        #000 87%,
+        transparent 100%
+    );
+}
+
+body[data-view-mode="cards"] .ring-cards-layer,
+body.is-collecting .ring-cards-layer {
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+/* ── 横長駅名標カード（448 × 64 px 実物タイル画像ベース） ── */
+.ring-card {
+    --card-accent: var(--accent);
+    --card-dark: var(--accent2);
+
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform-origin: left center;
+    will-change: transform, opacity;
+    display: block;
+    width: 448px;
+    height: 64px;
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    color: #222233;
+    background-color: transparent;
+    background-position: 0 0;
+    background-size: 448px 64px;
+    background-repeat: no-repeat;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    cursor: pointer;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    font-synthesis: none;
+    -webkit-font-smoothing: none;
+    filter: saturate(var(--card-sat, 1)) brightness(var(--card-bri, 1));
+}
+
+.ring-card:hover {
+    color: #222233;
+}
+
+.ring-card[data-card="profiles"] {
+    --card-accent: var(--cat-profiles-main);
+    --card-dark: var(--cat-profiles-dark);
+    background-image: url('cards/profiles.png');
+}
+.ring-card[data-card="tools"] {
+    --card-accent: var(--cat-tools-main);
+    --card-dark: var(--cat-tools-dark);
+    background-image: url('cards/tools.png');
+}
+.ring-card[data-card="games"] {
+    --card-accent: var(--cat-games-main);
+    --card-dark: var(--cat-games-dark);
+    background-image: url('cards/games.png');
+}
+.ring-card[data-card="sandbox"] {
+    --card-accent: var(--cat-sandbox-main);
+    --card-dark: var(--cat-sandbox-dark);
+    background-image: url('cards/sandbox.png');
+}
+.ring-card[data-card="works"] {
+    --card-accent: var(--cat-works-main);
+    --card-dark: var(--cat-works-dark);
+    background-image: url('cards/works.png');
+}
+.ring-card[data-card="others"] {
+    --card-accent: var(--cat-others-main);
+    --card-dark: var(--cat-others-dark);
+    background-image: url('cards/others.png');
+}
+
+.card-icon {
+    position: absolute;
+    left: 20px;
+    top: 12px;
+    width: 32px;
+    height: 32px;
+    display: block;
+    border: none;
+    background: transparent;
+    padding: 0;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.card-num {
+    position: absolute;
+    left: 96px;
+    top: 19px;
+    width: 12px;
+    height: 6px;
+    display: block;
+    pointer-events: none;
+    image-rendering: pixelated;
+}
+
+.card-jp,
+.card-en {
+    position: absolute;
+    left: 120px;
+    width: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.card-jp {
+    top: 5px;
+    height: 27px;
+    font-family: 'MaruMonica', var(--font-body);
+    font-size: 16px;
+    line-height: 16px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    color: #222244;
+}
+
+.card-en {
+    top: 40px;
+    height: 12px;
+    font-family: var(--font-heading);
+    font-size: 8px;
+    line-height: 8px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    color: #333355;
+}
+
+.ring-card.is-active {
+    filter:
+        drop-shadow(1px 0 0 var(--card-dark))
+        drop-shadow(-1px 0 0 var(--card-dark))
+        drop-shadow(0 1px 0 var(--card-dark))
+        drop-shadow(0 -1px 0 var(--card-dark))
+        drop-shadow(2px 2px 0 #2b3a55);
+}
+
+.ring-card.is-back {
     pointer-events: none;
 }
 
-.tenokun-mascot-img {
+.ring-card:not(.is-back):not(.is-active):hover {
+    filter: saturate(0.96) brightness(1.03) drop-shadow(1px 1px 0 #445577);
+}
+
+/* カード一覧モード時のホバー（枠強調＋ハード影） */
+body[data-view-mode="cards"] .ring-card:not(.is-back):hover {
+    filter:
+        saturate(1)
+        brightness(1.03)
+        drop-shadow(1px 0 0 var(--card-dark))
+        drop-shadow(-1px 0 0 var(--card-dark))
+        drop-shadow(0 1px 0 var(--card-dark))
+        drop-shadow(0 -1px 0 var(--card-dark))
+        drop-shadow(2px 2px 0 #2b3a55);
+}
+
+/* =========================================================================
+   接続ライン：選択中カード右端 ↔ 説明カード左端の2本展開線
+   ========================================================================= */
+.connector-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 1;
+    color: var(--card-accent, var(--accent));
+    transition: opacity 160ms ease;
+}
+
+.conn-line {
+    stroke: currentColor;
+    stroke-opacity: 0.42;
+    stroke-width: 1.5;
+    stroke-linecap: square;
+}
+
+/* =========================================================================
+   説明カード（単体 ＆ 説明一覧共通デザイン）
+   ========================================================================= */
+.desc-card {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--card-accent, var(--accent));
+    border-radius: 2px;
+    box-shadow: 2px 2px 0 rgba(90, 115, 138, 0.38);
+    overflow: visible;
+    transition: opacity 160ms ease;
+}
+
+/* てのくんアバター（ALL時のみ説明カード上辺にちょこんと配置） */
+.desc-mascot {
+    position: absolute;
+    bottom: calc(100% - 8px);
+    right: 18px;
+    z-index: 3;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    line-height: 0;
+    transform-origin: bottom center;
+    transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.desc-mascot.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(6px);
+}
+
+.desc-mascot img {
     display: block;
     width: 100px;
     height: 80px;
     image-rendering: pixelated;
-    pointer-events: auto;   /* クリックで pupi とハート（親の .tenokun-mascot は none） */
-    cursor: pointer;
+    image-rendering: crisp-edges;
+    user-select: none;
 }
 
-.home-main {
-    padding: 20px;
-    max-width: 1110px;  /* カード5列（5×18マス−1マス=1068px）＋左右の余白 */
-    margin: 0 auto;
+.desc-mascot:hover img {
+    filter: brightness(1.04);
 }
 
-.home-lead {
-    font-size: 12px;
-    color: var(--sub);
-    margin-bottom: 20px;
-    line-height: 20px;
+@keyframes mascotBoing {
+    0%   { transform: scale(1, 1); }
+    35%  { transform: scale(1.08, 0.86); }
+    70%  { transform: scale(0.96, 1.05); }
+    100% { transform: scale(1, 1); }
 }
 
-/* ── カード：images/cards/<種類>.png（205x127）を等倍で敷き、透過の窓に中身を置く ──
-   窓の位置（画像の実測）：アイコン 9,22 50x50 / JP 65,28 130x13 / EN 65,51 130x16 / EXPL 9,78 186x26
-   種類は data-card（profiles / tools / games / sandbox / works / others） */
-.home-card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, 205px);
-    justify-content: center;
+.desc-mascot.is-boing {
+    animation: mascotBoing 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ハートパーティクル層 */
+#home-hearts {
+    position: fixed;
+    inset: 0;
+    z-index: 600;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#home-hearts img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.connector-lines.is-panel-hidden,
+.desc-card.is-panel-hidden {
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
+@keyframes descSwap {
+    0% {
+        opacity: 0.4;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.desc-card-inner {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
     gap: 14px;
 }
 
-.home-card {
-    position: relative;
-    display: block;
-    width: 205px;
-    height: 127px;
-    text-decoration: none;
+.desc-card-inner.is-updating {
+    animation: descSwap 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.desc-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px dotted var(--border);
+}
+
+.desc-icon {
+    box-sizing: content-box;
+    width: 32px;
+    height: 32px;
+    padding: 3px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    flex-shrink: 0;
+}
+
+.desc-titles {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.desc-jp {
+    font-family: var(--font-body);
+    font-size: 24px;
+    line-height: 24px;
+    font-weight: normal;
+    letter-spacing: 1px;
     color: var(--text);
-    background: url('/images/cards/tools.png') 0 0 / 205px 127px no-repeat;
-    image-rendering: crisp-edges;
-    image-rendering: pixelated;
-}
-.home-card[data-card="profiles"] { background-image: url('/images/cards/profiles.png'); }
-.home-card[data-card="games"]    { background-image: url('/images/cards/games.png'); }
-.home-card[data-card="sandbox"]  { background-image: url('/images/cards/sandbox.png'); }
-.home-card[data-card="works"]    { background-image: url('/images/cards/works.png'); }
-.home-card[data-card="others"]   { background-image: url('/images/cards/others.png'); }
-.home-card:hover { top: -2px; }   /* マウスを乗せると 2px 浮く */
-
-/* アイコン：16x16 を 2 倍の 32x32、50x50 の窓の中央（9 + 9, 22 + 9） */
-.home-card-icon {
-    position: absolute;
-    left: 9px; top: 22px;
-    box-sizing: content-box;   /* 中身 32px + 余白 9px = 窓の 50px */
-    width: 32px; height: 32px;
-    padding: 9px;
-    background: rgba(245, 248, 250, 0.85);
-    image-rendering: crisp-edges;
-    image-rendering: pixelated;
+    margin: 0;
 }
 
-.home-card-jp,
-.home-card-label,
-.home-card-desc {
-    position: absolute;
-    box-sizing: border-box;
-    overflow: hidden;
-    white-space: nowrap;
-    background: rgba(245, 248, 250, 0.85);
-    -webkit-font-smoothing: none;
+.desc-en {
+    font-family: var(--font-heading);
+    font-size: 8px;
+    line-height: 8px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    color: var(--card-accent, var(--sub));
+    margin: 0;
 }
 
-/* 日本語タイトル：マルミーニャ 12px */
-.home-card-jp {
-    left: 65px; top: 28px; width: 130px; height: 13px;
-    padding: 0 3px;
+.desc-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.desc-lead {
+    font-family: 'MaruMonica', var(--font-body);
+    font-size: 16px;
+    line-height: 20px;
+    color: var(--text);
+}
+
+.desc-text {
     font-family: var(--font-body);
     font-size: 12px;
-    line-height: 13px;
-    color: var(--text);
+    line-height: 20px;
+    color: var(--sub);
+    min-height: 40px;
 }
 
-/* 英語タイトル：TenoText 8x8 の 2 倍 16px */
-.home-card-label {
-    /* 窓は 51px からだが、字面を合わせるため文字だけ 1px 上。地は窓の 51px から（枠線にかぶせない） */
-    left: 65px; top: 50px; width: 130px; height: 17px;
-    background: linear-gradient(rgba(245, 248, 250, 0.85), rgba(245, 248, 250, 0.85)) 0 1px / 100% 16px no-repeat;
-    padding: 0 1px;   /* 1 文字 16px。8 文字 = 128px で窓の 130px にちょうど入る */
-    font-family: var(--font-heading);
+.desc-lead.is-obfuscated,
+.desc-text.is-obfuscated {
+    font-family: var(--font-mono);
+    letter-spacing: 0;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.desc-lead.is-obfuscated {
+    font-size: 12px;
+    line-height: 20px;
+}
+
+.desc-actions {
+    padding-top: 2px;
+}
+
+.desc-open-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--card-accent, var(--accent));
+    border: 1px solid var(--card-dark, var(--accent2));
+    box-shadow: 2px 2px 0 var(--card-dark, var(--accent2));
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'MaruMonica', var(--font-body);
     font-size: 16px;
     line-height: 16px;
-    color: var(--text);   /* #333355。色の見比べで決めた */
-}
-
-/* 説明：マルミーニャ 12px、2 行まで */
-.home-card-desc {
-    left: 9px; top: 78px; width: 186px; height: 26px;
-    padding: 0 2px;
-    font-family: var(--font-body);
-    font-size: 12px;
-    line-height: 13px;
-    white-space: normal;
-    color: var(--sub);
-}
-
-footer {
-    border-top: 1px solid var(--border);
-    padding: 8px 20px;
-    font-size: 12px;
-    line-height: 16px;
-    color: var(--sub);
     letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.desc-open-btn:hover {
+    background: var(--card-dark, var(--accent2));
+    color: #ffffff;
+}
+
+.desc-open-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--card-dark, var(--accent2));
+}
+
+.desc-open-arrow {
+    font-family: 'MaruMonica', var(--font-mono);
+    font-size: 16px;
+    line-height: 16px;
+}
+
+/* =========================================================================
+   説明一覧ビュー（#guides-view：3列グリッド＋ビチャッと展開）
+   ========================================================================= */
+.guides-view {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding-top: 4px;
+    transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.guide-grid-card {
     display: flex;
-    justify-content: space-between;
-    max-width: 1110px;  /* カード5列（5×18マス−1マス=1068px）＋左右の余白 */
-    margin: 0 auto;
+    flex-direction: column;
 }
 
-/* ── 背景：上の白から下の灰色へのグラデーション ──
-   高さは script.js がページの高さに合わせるので、グラデーションはページ全体にかかる */
-#home-bg {
-    position: absolute; left: 0; top: 0; width: 100%; height: 100vh;
-    z-index: -1; overflow: hidden;
+.guide-grid-card .desc-card-inner {
+    flex: 1;
+    padding: 14px 15px 14px 17px;
+    gap: 10px;
+}
+
+.guide-grid-card .desc-header {
+    gap: 10px;
+    padding-bottom: 10px;
+}
+
+.guide-grid-card .desc-jp {
+    letter-spacing: 0;
+}
+
+.guide-grid-card .desc-body {
+    gap: 8px;
+}
+
+.guide-grid-card .desc-text {
+    line-height: 18px;
+    min-height: 36px;
+}
+
+.guide-grid-card .desc-actions {
+    margin-top: auto;
+}
+
+@keyframes guideSplat {
+    0% {
+        opacity: 0;
+        transform: translateY(-16px) scale(1.035);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.guides-view.is-entering .guide-grid-card {
+    opacity: 0;
+    animation: guideSplat 250ms cubic-bezier(0.16, 1, 0.3, 1) var(--splat-delay, 0ms) forwards;
+}
+
+.guides-view.is-exiting {
+    opacity: 0;
+    transform: scale(0.985);
     pointer-events: none;
-    background: linear-gradient(to bottom, #ffffff, #d6d8dc);
-}
-/* 時計の文字を描く層。1 文字 = 1 マス（TenoText 3x6 の 18px、12x18）。カードもこのマスにそろう（script.js） */
-#home-clock-layer {
-    position: absolute; left: 0; top: 0; margin: 0;
-    font-family: 'TenoText 3x6'; font-size: 18px; line-height: 18px;
-    color: #8a8f99;
-    white-space: pre;
-    -webkit-font-smoothing: none;
-    font-kerning: none;
-    font-variant-ligatures: none;
 }
 
-/* アバターをクリックしたときに出るハート。位置は script.js が整数 px で動かす */
-#dg-hearts { position: fixed; inset: 0; z-index: 501; pointer-events: none; overflow: hidden; }
-#dg-hearts img { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
-
-/* ── 時計：リード文の行に 1 行。左端は SANDBOX のカードに揃える ── */
-.home-lead { position: relative; }
-.dg-clock {
-    display: block;
-    width: max-content;
-    font-family: 'TenoText 3x6'; font-size: 18px; line-height: 20px;
-    /* 場所決め用の入れ物。文字は #home-clock-layer のマスに描く（script.js） */
-    visibility: hidden;
-    white-space: nowrap;
-    -webkit-font-smoothing: none;
+/* =========================================================================
+   本番フッター
+   ========================================================================= */
+.home-footer {
+    max-width: 1180px;
+    width: 100%;
+    margin: 24px auto 0;
+    padding: 12px 24px 20px;
+    border-top: 1px dotted var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--sub);
+    opacity: 0.78;
 }
-.home-lead.dg-clock-side .dg-clock { position: absolute; top: 0; }
+
+/* =========================================================================
+   レスポンシブ
+   ========================================================================= */
+@media (max-width: 1000px) {
+    .guides-view {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+}
+
+@media (max-width: 960px) {
+    .top-control-bar {
+        padding: 12px 14px 10px;
+    }
+
+    .mode-workspace {
+        padding: 14px 14px 24px;
+    }
+
+    .home-footer {
+        padding: 12px 14px 20px;
+    }
+
+    body[data-view-mode="ring"] .mode-workspace {
+        align-items: flex-start;
+    }
+
+    .selector-main {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .ring-stage {
+        height: 400px;
+    }
+
+    .desc-mascot {
+        right: 14px;
+    }
+}
+
+@media (max-width: 660px) {
+    .guides-view {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ring-stage {
+        height: 360px;
+    }
+
+    .desc-card-inner {
+        padding: 14px 16px 16px;
+    }
+}
