@@ -492,13 +492,6 @@
         // =====================================================================
         // 座標計算：リング軌道 / カード一覧グリッド / 展開ライン
         // =====================================================================
-        const SMALL_N_ANGLE_STEP = {
-            2: 0.72,
-            3: 0.68,
-            4: 0.54,
-            5: 0.52
-        };
-
         function getRingMetrics() {
             const stageW = ringStage.clientWidth || 680;
             const stageH = ringStage.clientHeight || 520;
@@ -570,7 +563,7 @@
             }
 
             const hasBackSide = N >= 6;
-            const angleStep = hasBackSide ? (Math.PI * 2) / N : (SMALL_N_ANGLE_STEP[N] || 0.52);
+            const angleStep = (Math.PI * 2) / N;
             const d = wrapDelta(i - pos, N);
             const theta = d * angleStep;
             const cosT = Math.cos(theta);
@@ -580,12 +573,12 @@
             let x, y, opacity, sat, bri, isBack = false;
 
             if (!hasBackSide) {
-                const distNorm = Math.min(1, Math.abs(theta) / (Math.PI * 0.55));
+                const frontness = (cosT + 1) * 0.5;
                 x = m.centerX + cosT * m.Rx + activeFactor * m.activePop;
                 y = sinT * m.Ry - m.halfCardH;
-                opacity = 0.62 + 0.38 * (1 - distNorm * 0.85);
-                sat = 0.45 + 0.55 * (1 - distNorm);
-                bri = 0.88 + 0.12 * (1 - distNorm);
+                opacity = 0.56 + 0.44 * frontness;
+                sat = 0.42 + 0.58 * frontness;
+                bri = 0.86 + 0.14 * frontness;
             } else if (cosT >= 0) {
                 x = m.centerX + cosT * m.Rx + activeFactor * m.activePop;
                 y = sinT * m.Ry - m.halfCardH;
